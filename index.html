@@ -380,6 +380,44 @@ main.wrap{padding-bottom:max(20px,env(safe-area-inset-bottom))}
  .nav .tab{padding-inline:6px}
 }
 </style>
+<style id="inlet-pipe-animation">
+#flowCard #inletInterior,#flowCard #inletWaterFill,#flowCard #inletDryTrace{
+  fill:none;stroke-linecap:round;pointer-events:none
+}
+#flowCard #inletInterior{stroke:#172b3c;stroke-width:15}
+#flowCard #inletWaterFill{
+  stroke:#1277ac;stroke-width:15;opacity:0;
+  transform:scaleX(0);transform-origin:105px 251px;
+  transition:transform .65s ease,opacity .45s ease
+}
+#flowCard #flowIn{
+  stroke:#82e5ff;stroke-width:6;stroke-dasharray:10 22;opacity:0;
+  transition:opacity .3s ease;pointer-events:none
+}
+#flowCard.flowing #inletWaterFill,#flowCard.pressure-only #inletWaterFill{
+  opacity:1;transform:scaleX(1)
+}
+#flowCard.flowing #flowIn,#flowCard.pressure-only #flowIn{
+  opacity:1;animation:inletWaterTravel .85s linear infinite;
+  filter:drop-shadow(0 0 3px #50d7ff)
+}
+#flowCard.pressure-only #flowIn{animation-duration:1.7s}
+#flowCard #inletDryTrace{
+  stroke:#ffb759;stroke-width:5;stroke-dasharray:5 13;
+  opacity:0;transition:opacity .25s ease
+}
+#flowCard.alertflow #inletDryTrace{
+  opacity:.82;animation:inletDryPulse 2.3s ease-in-out infinite
+}
+#flowCard:not(.flowing) #flowOut{opacity:0}
+@keyframes inletWaterTravel{to{stroke-dashoffset:-32}}
+@keyframes inletDryPulse{50%{opacity:.38}}
+@media(prefers-reduced-motion:reduce){
+  #flowCard #inletWaterFill,#flowCard #inletDryTrace,#flowCard #flowIn{
+    animation:none!important;transition:none
+  }
+}
+</style>
 </head>
 <body>
 <header><div class="wrap"><div class="head"><div class="brand"><div class="brand-icon" aria-hidden="true">💧</div><div><strong>Água do Bairro</strong><small>Monitoramento comunitário</small></div></div><div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><span id="accessRoleLabel" style="font-size:12px;color:#9ccfff;margin-right:12px">Visualização</span><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button></nav></div></header>
@@ -400,7 +438,14 @@ main.wrap{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 <!-- Entrada direta da rede pública, sem representação de estação -->
 <g aria-label="Entrada de água da rede pública"><path d="M44 251H105" stroke="#40657b" stroke-width="28" stroke-linecap="round"/><rect x="51" y="231" width="13" height="40" rx="3" fill="#9ab6c6" stroke="#d6e8f1" stroke-width="2"/><text x="133" y="336" text-anchor="middle" class="svg-label">ÁGUA DA REDE</text></g>
 <!-- piping behind pump and homes -->
-<path class="pipe-base" d="M105 251H420M501 190V166H735V277H1005"/><path class="pipe-water" id="flowIn" d="M105 251H420"/><path class="pipe-water" id="flowOut" d="M501 190V166H735V277H1005"/>
+<path class="pipe-base" d="M105 251H420M501 190V166H735V277H1005"/>
+<g aria-hidden="true">
+  <path id="inletInterior" d="M105 251H420"/>
+  <path id="inletWaterFill" d="M105 251H420"/>
+  <path id="inletDryTrace" d="M105 251H420"/>
+</g>
+<path class="pipe-water" id="flowIn" d="M105 251H420"/>
+<path class="pipe-water" id="flowOut" d="M501 190V166H735V277H1005"/>
 <!-- pressostat -->
 <g transform="translate(-136 0)"><path d="M356 251V215" stroke="#7896ac" stroke-width="8"/><rect x="331" y="174" width="50" height="45" rx="10" fill="#1b3f58" stroke="#75a7bd" stroke-width="3"/><circle cx="356" cy="195" r="13" fill="#0a2034" stroke="#7fd4ee" stroke-width="3"/><path d="M356 195L363 188" stroke="#8ceaff" stroke-width="3" stroke-linecap="round"/><circle id="pressureLamp" class="lamp-unknown" cx="380" cy="178" r="7" fill="#8194a3"/><text x="356" y="151" text-anchor="middle" class="svg-small">PRESSÃO</text><text id="svgPressureStatus" x="356" y="133" text-anchor="middle" font-size="12" font-weight="800" fill="#c9e8f6">DISPONÍVEL</text></g>
 <!-- Motobomba recriada: imagem incorporada ao próprio HTML para funcionar no GitHub Pages -->
