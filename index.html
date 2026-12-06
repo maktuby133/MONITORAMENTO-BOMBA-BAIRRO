@@ -381,6 +381,7 @@ main.wrap{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 }
 </style>
 <style id="inlet-pipe-animation">
+#residents .reading-saved::after{content:"Última leitura";display:block;font-size:11px;font-weight:650;color:var(--muted);margin-top:4px}
 #flowCard #inletInterior,#flowCard #inletWaterFill,#flowCard #inletDryTrace{
   fill:none;stroke-linecap:round;pointer-events:none
 }
@@ -423,7 +424,7 @@ main.wrap{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 <header><div class="wrap"><div class="head"><div class="brand"><div class="brand-icon" aria-hidden="true">💧</div><div><strong>Água do Bairro</strong><small>Monitoramento comunitário</small></div></div><div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><span id="accessRoleLabel" style="font-size:12px;color:#9ccfff;margin-right:12px">Visualização</span><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button></nav></div></header>
 <main class="wrap">
 <section id="residents">
-<section class="section flow-first"><div class="card flowcard" id="flowCard"><div class="flow-top"><span class="flow-tag" id="flowTag">● BOMBA DESLIGADA</span></div>
+<section class="section flow-first"><div class="card flowcard" id="flowCard"><div class="flow-top"><span class="flow-tag" id="flowTag">● SEM TELEMETRIA</span></div>
 <div class="flow-scroll" aria-label="Diagrama hidráulico completo adaptado à largura da tela"><svg class="watermap" viewBox="0 0 1080 370" role="img" aria-label="Ilustração animada da rede pública alimentando a bomba do bairro e as residências">
 <defs><linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#72e6ff"/><stop offset="1" stop-color="#168dce"/></linearGradient><linearGradient id="building" x1="0" x2="1"><stop stop-color="#245071"/><stop offset="1" stop-color="#122d46"/></linearGradient><linearGradient id="pumpSteel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3194cf"/><stop offset=".52" stop-color="#12558e"/><stop offset="1" stop-color="#082e55"/></linearGradient><linearGradient id="motorBlue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3d9ed8"/><stop offset=".5" stop-color="#1769a8"/><stop offset="1" stop-color="#0a3767"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <g class="sky" id="neighborhoodSky">
@@ -469,7 +470,7 @@ main.wrap{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 </svg></div><div class="status-light-legend" aria-label="Legenda das luzes"><span><i style="background:#36e7a5"></i>Normal</span><span><i style="background:#ffb84d"></i>Sem água</span><span><i style="background:#ff4b55"></i>Falha</span><span><i style="background:#8194a3"></i>Sem dados / desligada</span></div><div class="flow-bottom"><span><i class="flow-dot" id="flowDot"></i><strong id="flowMessage">Bomba desligada</strong></span><span id="stepPressure">Pressão disponível</span></div><p class="flow-disclaimer">Animação baseada nos sinais monitorados, não em um medidor de vazão. Bomba ligada e pressão disponível não garantem chegada de água às residências.</p></div></section>
 
 
-<div class="grid overview"><article class="card mainstatus" aria-live="polite"><div class="kicker">Estado geral</div><div class="big state-warn" id="publicStatus">Em demonstração</div><div class="description" id="publicExplanation">Aguardando a conexão com os equipamentos reais.</div></article><article class="card"><div class="kicker">Bomba do bairro</div><div class="big" id="publicPump">Desligado</div><div class="description">Estado da bomba.</div></article><article class="card"><div class="kicker">Pressão na entrada</div><div class="big" id="publicWater">Disponível</div><div class="description">Pressostato na entrada.</div></article></div>
+<div class="grid overview"><article class="card mainstatus" aria-live="polite"><div class="kicker">Estado geral</div><div class="big state-warn" id="publicStatus">Sem telemetria</div><div class="description" id="publicExplanation">Aguardando a conexão com os equipamentos reais.</div></article><article class="card"><div class="kicker">Bomba do bairro</div><div class="big" id="publicPump">Sem dados</div><div class="description">Estado da bomba.</div></article><article class="card"><div class="kicker">Pressão na entrada</div><div class="big" id="publicWater">Sem dados</div><div class="description">Pressostato na entrada.</div></article></div>
 <div class="grid columns section"><section class="card"><h2>Avisos do sistema</h2><div id="publicAlerts" aria-live="polite"></div><p class="help">Este painel informa condições dos sensores; não é um canal oficial de comunicados da concessionária.</p></section><section class="card"><h2>Última atualização</h2><div class="big state-info" id="lastUpdate">Sem dados reais</div><p class="description" id="updateDescription">A conexão com o sistema ainda não foi estabelecida.</p><div class="infoitem"><span>Fonte</span><strong id="publicSource">Simulador</strong></div><div class="infoitem"><span>Comunicação</span><strong id="publicComm">Simulada</strong></div></section></div>
 </section>
 <section id="technical" class="hidden"><div class="hero"><div class="eyebrow">Supervisório Industrial SCADA</div><h1>Painel técnico</h1><p>Telemetria, diagnóstico, simulação e integração MQTT em modo somente leitura.</p></div>
@@ -489,6 +490,7 @@ main.wrap{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 <div id="mqttConnectFeedback" role="status" aria-live="polite" style="display:none;margin-top:12px;padding:14px 16px;border:1px solid #d39a48;border-radius:12px;background:#382b1b;color:#ffe1a4;font-weight:700;line-height:1.5"></div>
 <p class="help">O celular deve conseguir acessar o receptor na rede local durante o pareamento. Depois da leitura, a conexão ao EMQX usa internet e WebSocket seguro (WSS). Utilize uma conta MQTT somente leitura para o painel.</p></section></section>
 <footer class="foot">Água do Bairro · Monitoramento informativo da estação de bombeamento. Não substitui inspeção, proteções elétricas/hidráulicas nem comunicados oficiais. <span id="footerMode">Dados simulados.</span></footer></main>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
 <script src="https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js" defer></script>
 <div class="tech-auth-overlay" id="techAuthOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="techAuthTitle">
   <form class="tech-auth-box" id="techAuthForm" autocomplete="off">
@@ -545,7 +547,11 @@ function commStatus(){if(state.mode==='simulation')return {title:'SEM COMUNICAÇ
 function valid(){return state.mode==='simulation'?state.lora:mqttAvailable()&&!gatewayOffline()&&state.deviceOnline&&state.lastPacket>0&&Date.now()-state.lastPacket<LORA_GRACE_MS}
 
 function alarms(){
- if(!valid())return [{kind:'danger',...commStatus()}];
+ if(!valid()){
+   const recent=getRecentReading();
+   if(recent?.fromBroker&&state.mqtt)return [{kind:'warning',title:'Leitura recente do receptor',detail:'O painel está aguardando a próxima atualização para confirmar o estado.'}];
+   return [{kind:'danger',...commStatus()}];
+ }
  const a=[];
  if(state.protecaoOk===false)a.push({kind:'danger',title:'FALHA BOMBA — Proteção elétrica aberta',detail:'Disjuntor desarmado ou relé térmico desarmado (contatos em série).'});
  if(!state.pressostato)a.push({kind:state.contator?'danger':'warning',title:state.contator?'VERIFICAR PROTEÇÃO — Contator ligado sem água':'Sem água na entrada',detail:state.contator?'O pressostato indica falta de água, mas o contator permanece ligado.':'O pressostato indica falta de água na tubulação de entrada.'});
@@ -569,20 +575,37 @@ function updateFlow(ok){
  $('pumpAlarmBox').style.display=fault?'':'none';$('svgPumpStatus').style.display=fault?'none':'';
  $('pumpAlarmText').textContent=pumpFault?'⚠ FALHA BOMBA':'⚠ VERIFICAR PROTEÇÃO';$('pumpAlarmText').setAttribute('font-size',pumpFault?'17':'14');
  $('stepPressure').textContent=!ok?'Pressostato: sem dados':state.pressostato?'Água disponível':'Sem água';
-}function updateHeader(){const now=panelNow();$('headerDate').textContent=panelDate(now);$('headerTime').textContent=panelTime(now);const ok=valid(),sim=state.mode==='simulation',r=Number(state.rssi),hasRssi=Number.isFinite(r)&&r<=0&&r>=-150;let bars=0,label=state.mode==='simulation'?'SEM SINAL':commStatus().title;if(ok&&sim){label='SIMULADO';bars=3}else if(ok&&hasRssi){label=(r>=-75?'FORTE':r>=-95?'BOM':r>=-110?'FRACO':'MUITO FRACO')+' · '+r.toFixed(0)+' dBm';bars=r>=-75?4:r>=-95?3:r>=-110?2:1}else if(ok){label='SEM RSSI';bars=0}const h=$('loraHeader');h.classList.toggle('signal-bad',!ok);h.classList.toggle('signal-sim',sim&&ok);$('loraHeaderText').textContent=label;for(const [i,b] of [...$('loraBars').children].entries())b.classList.toggle('active',i<bars)}
+}function updateHeader(){const now=panelNow();$('headerDate').textContent=panelDate(now);$('headerTime').textContent=panelTime(now);const ok=valid(),sim=state.mode==='simulation',r=Number(state.rssi),hasRssi=Number.isFinite(r)&&r<=0&&r>=-150;let bars=0,label=state.mode==='simulation'?'SEM SINAL':commStatus().title;if(ok&&sim){label='SIMULADO';bars=3}else if(ok&&hasRssi){label=(r>=-75?'FORTE':r>=-95?'BOM':r>=-110?'FRACO':'MUITO FRACO')+' · '+r.toFixed(0)+' dBm';bars=r>=-75?4:r>=-95?3:r>=-110?2:1}else if(ok){label='SEM RSSI';bars=0}else if(state.mqtt){
+ const previous=getRecentReading();
+ if(previous?.fromBroker)label=Number.isFinite(previous.rssi)?'RECENTE · '+previous.rssi.toFixed(0)+' dBm':'LEITURA RECENTE';
+}const h=$('loraHeader');h.classList.toggle('signal-bad',!ok);h.classList.toggle('signal-sim',sim&&ok);$('loraHeaderText').textContent=label;for(const [i,b] of [...$('loraBars').children].entries())b.classList.toggle('active',i<bars)}
 function updateEmqxHeader(){const connected=mqttAvailable();const el=$('emqxHeader');el.classList.toggle('emqx-connected',connected);el.classList.toggle('emqx-disconnected',!connected);$('emqxHeaderText').textContent=state.mqtt?'CONECTADO':connected?'RECONEXÃO…':'DESCONECTADO';$('emqxIndicator').setAttribute('aria-label',connected?'Conectado':'Desconectado')}
-function render(){const shareBtn=$('shareQrBtn');if(shareBtn)shareBtn.hidden=!(accessRole==='admin'&&state.mqtt&&state.client&&state.client.connected);updateHeader();updateEmqxHeader();const ok=valid(),a=alarms(),critical=a.some(x=>x.kind==='danger'),demo=state.mode==='simulation';let status,detail,cls;if(!ok){status=commStatus().title;detail=commStatus().detail+' Estado da bomba desconhecido.';cls='state-warn'}else if(state.protecaoOk===false){status='FALHA BOMBA';detail='Disjuntor ou relé térmico desarmado.';cls='state-bad'}else if(critical){status='VERIFICAR PROTEÇÃO';detail='Contator ligado com indicação de falta de água.';cls='state-bad'}else if(a.length){status='Sem água — bomba protegida';detail='Sem água na entrada. Bomba desligada por proteção.';cls='state-warn'}else if(state.contator){status='Bomba ligada';detail='Bomba ligada e pressão de entrada disponível.';cls='state-good'}else{status='Bomba desligada';detail='Bomba desligada no momento.';cls='state-info'}$('publicStatus').textContent=status;$('publicStatus').className='big '+cls;$('publicExplanation').textContent=detail;$('publicPump').textContent=ok?((state.protecaoOk===false)?'FALHA BOMBA':state.contator?'Ligada':'Desligada'):'Sem dados';$('publicPump').className='big '+(ok?((state.protecaoOk===false)?'state-bad':state.contator?'state-good':'state-info'):'state-warn');$('publicWater').textContent=ok?(state.pressostato?'COM ÁGUA':'SEM ÁGUA'):'Sem dados';$('publicWater').className='big '+(ok?(state.pressostato?'state-good':'state-bad'):'state-warn');$('stepPressure').textContent=ok?(state.pressostato?'Pressão indicada':'Sem água'):'Sem informação';updateFlow(ok);$('publicAlerts').innerHTML=a.length?a.map(x=>`<div class="alert ${x.kind}"><strong>${esc(x.title)}</strong><small>${esc(x.detail)}</small></div>`).join(''):'<div class="alert ok"><strong>✓ Nenhum alerta detectado</strong><small>Os sinais monitorados não indicam falha no momento. Isso não garante água nas residências.</small></div>';$('sourceLabel').textContent=demo?'Demonstração':ok?'Dados atualizados':'Sem telemetria';$('sourceDot').className='dot '+(demo?'':ok?'green':'red');$('lastUpdate').textContent=demo?'Dados simulados':ok?fmt(state.lastPacket):commStatus().title;$('updateDescription').textContent=demo?'Simulação local para testes do painel.':ok?'Última mensagem recebida do sistema.':'Sem pacote válido recente; as condições reais são desconhecidas.';$('publicSource').textContent=demo?'Simulador':'EMQX / Gateway';$('publicComm').textContent=demo?(state.lora?'Simulada':'Falha simulada'):(ok?'Atualizada':commStatus().title);$('tThermal').textContent=!ok?'SEM DADOS':state.protecaoOk===null?'NÃO INFORMADO':state.protecaoOk?'NORMAL':'FALHA BOMBA';$('tFaultCause').textContent=!ok?'SEM DADOS':state.causaFalha||'NENHUMA';$('tContactor').textContent=ok?(state.contator?'FECHADO':'ABERTO'):'SEM DADOS';$('tPressure').textContent=ok?(state.pressostato?'COM ÁGUA':'SEM ÁGUA'):'SEM DADOS';$('tRssi').textContent=ok&&Number.isFinite(state.rssi)?state.rssi.toFixed(0)+' dBm':'—';$('tSnr').textContent=ok&&!demo&&Number.isFinite(state.snr)?(state.snr>0?'+':'')+state.snr.toFixed(1)+' dB':'—';$('tSnrQuality').textContent=ok&&!demo&&Number.isFinite(state.snr)?(state.snr>=10?'Excelente':state.snr>=5?'Muito bom':state.snr>=0?'Bom':state.snr>=-5?'Aceitável':state.snr>=-10?'Fraco':'Próximo do limite SF9'):'Relação sinal/ruído';$('tTelemetry').textContent=demo?'SIMULAÇÃO':ok?'ONLINE':'OFFLINE';$('brokerStatus').textContent=state.mqtt?'Conectado':mqttAvailable()?'Reconectando':'Desconectado';$('packetStatus').textContent=demo?'Simulado':fmt(state.lastPacket);$('loraStatus').textContent=demo?(state.lora?'Simulado / OK':'Falha simulada'):(ok?'Pacote recebido':commStatus().title);$('footerMode').textContent=demo?'Dados simulados.':'Dados MQTT sujeitos à disponibilidade da conexão.';for(const id of ['togglePump','togglePressure','toggleLora','simulatePumpFault','simulateIncoherent','resetSim'])$(id).disabled=!demo;const sig=[demo,ok,state.contator,state.pressostato,state.protecaoOk].join(':');if(sig!==lastSignature){lastSignature=sig;chart()}const alarmSig=a.map(x=>x.title).join('|');if(alarmSig!==lastAlarm){if(a.length)log('Alerta: '+a.map(x=>x.title).join('; '),'ALERTA');else if(lastAlarm)log('Alertas normalizados','OK');lastAlarm=alarmSig}}
+function render(){const shareBtn=$('shareQrBtn');if(shareBtn)shareBtn.hidden=!(accessRole==='admin'&&state.mqtt&&state.client&&state.client.connected);updateHeader();updateEmqxHeader();const ok=valid(),a=alarms(),critical=a.some(x=>x.kind==='danger'),demo=state.mode==='simulation';const recent=!ok?getRecentReading():null;
+let status,detail,cls;
+if(recent){
+  status='Última leitura';
+  const age=Math.floor((Date.now()-recent.at)/1000);
+  detail='Recebida há '+age+' s. '+(recent.fromBroker&&state.mqtt?'Último pacote recebido pelo EMQX. Aguardando atualização do receptor.':commStatus().detail+' Estado atual ainda sem confirmação.');
+  cls='state-warn';
+}else if(!ok){status=commStatus().title;detail=commStatus().detail+' Estado da bomba desconhecido.';cls='state-warn'}else if(state.protecaoOk===false){status='FALHA BOMBA';detail='Disjuntor ou relé térmico desarmado.';cls='state-bad'}else if(critical){status='VERIFICAR PROTEÇÃO';detail='Contator ligado com indicação de falta de água.';cls='state-bad'}else if(a.length){status='Sem água — bomba protegida';detail='Sem água na entrada. Bomba desligada por proteção.';cls='state-warn'}else if(state.contator){status='Bomba ligada';detail='Bomba ligada e pressão de entrada disponível.';cls='state-good'}else{status='Bomba desligada';detail='Bomba desligada no momento.';cls='state-info'}$('publicStatus').textContent=status;$('publicStatus').className='big '+cls;$('publicExplanation').textContent=detail;$('publicPump').textContent=ok?((state.protecaoOk===false)?'FALHA BOMBA':state.contator?'Ligada':'Desligada'):recent?(recent.protecaoOk===false?'FALHA BOMBA':recent.contator?'Ligada':'Desligada'):'Sem dados';$('publicPump').className='big '+(ok?((state.protecaoOk===false)?'state-bad':state.contator?'state-good':'state-info'):'state-warn');$('publicWater').textContent=ok?(state.pressostato?'COM ÁGUA':'SEM ÁGUA'):recent?(recent.pressostato?'COM ÁGUA':'SEM ÁGUA'):'Sem dados';$('publicWater').className='big '+(ok?(state.pressostato?'state-good':'state-bad'):'state-warn');$('stepPressure').textContent=ok?(state.pressostato?'Pressão indicada':'Sem água'):'Sem informação';updateFlow(ok);if(recent?.fromBroker&&state.mqtt){$('flowTag').textContent='● LEITURA RECENTE DO RECEPTOR';$('flowMessage').textContent='Aguardando próxima atualização.';}$('publicAlerts').innerHTML=a.length?a.map(x=>`<div class="alert ${x.kind}"><strong>${esc(x.title)}</strong><small>${esc(x.detail)}</small></div>`).join(''):'<div class="alert ok"><strong>✓ Nenhum alerta detectado</strong><small>Os sinais monitorados não indicam falha no momento. Isso não garante água nas residências.</small></div>';$('publicPump').classList.toggle('reading-saved',!!recent);$('publicWater').classList.toggle('reading-saved',!!recent);$('sourceLabel').textContent=demo?'Demonstração':ok?'Dados atualizados':recent?'Última leitura salva':'Sem telemetria';$('sourceDot').className='dot '+(demo?'':ok?'green':'red');$('lastUpdate').textContent=demo?'Dados simulados':ok?fmt(state.lastPacket):recent?fmt(recent.at):commStatus().title;$('updateDescription').textContent=demo?'Simulação local para testes do painel.':ok?'Última mensagem recebida do sistema.':recent?'Leitura anterior salva neste aparelho.':'Sem pacote válido recente; as condições reais são desconhecidas.';$('publicSource').textContent=demo?'Simulador':'EMQX / Gateway';$('publicComm').textContent=demo?(state.lora?'Simulada':'Falha simulada'):(ok?'Atualizada':commStatus().title);$('tThermal').textContent=!ok?'SEM DADOS':state.protecaoOk===null?'NÃO INFORMADO':state.protecaoOk?'NORMAL':'FALHA BOMBA';$('tFaultCause').textContent=!ok?'SEM DADOS':state.causaFalha||'NENHUMA';$('tContactor').textContent=ok?(state.contator?'FECHADO':'ABERTO'):'SEM DADOS';$('tPressure').textContent=ok?(state.pressostato?'COM ÁGUA':'SEM ÁGUA'):'SEM DADOS';$('tRssi').textContent=ok&&Number.isFinite(state.rssi)?state.rssi.toFixed(0)+' dBm':'—';$('tSnr').textContent=ok&&!demo&&Number.isFinite(state.snr)?(state.snr>0?'+':'')+state.snr.toFixed(1)+' dB':'—';$('tSnrQuality').textContent=ok&&!demo&&Number.isFinite(state.snr)?(state.snr>=10?'Excelente':state.snr>=5?'Muito bom':state.snr>=0?'Bom':state.snr>=-5?'Aceitável':state.snr>=-10?'Fraco':'Próximo do limite SF9'):'Relação sinal/ruído';$('tTelemetry').textContent=demo?'SIMULAÇÃO':ok?'ONLINE':'OFFLINE';$('brokerStatus').textContent=state.mqtt?'Conectado':mqttAvailable()?'Reconectando':'Desconectado';$('packetStatus').textContent=demo?'Simulado':fmt(state.lastPacket);$('loraStatus').textContent=demo?(state.lora?'Simulado / OK':'Falha simulada'):(ok?'Pacote recebido':commStatus().title);$('footerMode').textContent=demo?'Dados simulados.':'Dados MQTT sujeitos à disponibilidade da conexão.';for(const id of ['togglePump','togglePressure','toggleLora','simulatePumpFault','simulateIncoherent','resetSim'])$(id).disabled=!demo;const sig=[demo,ok,state.contator,state.pressostato,state.protecaoOk].join(':');if(sig!==lastSignature){lastSignature=sig;chart()}const alarmSig=a.map(x=>x.title).join('|');if(alarmSig!==lastAlarm){if(a.length)log('Alerta: '+a.map(x=>x.title).join('; '),'ALERTA');else if(lastAlarm)log('Alertas normalizados','OK');lastAlarm=alarmSig}}
 function chart(){const c=$('chart');if(!c||$('technical').classList.contains('hidden'))return;const w=Math.max(250,c.clientWidth),h=220,dpr=Math.min(2,devicePixelRatio||1);c.width=w*dpr;c.height=h*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);const left=38,right=w-12,top=20,bottom=h-30;ctx.font='11px system-ui';ctx.fillStyle='#a3b8c9';ctx.strokeStyle='#2a455a';ctx.lineWidth=1;for(let i=0;i<3;i++){const y=top+i*(bottom-top)/2;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText(String(1-i/2),5,y+4)}ctx.fillText('−60 min',left,bottom+20);ctx.fillText('agora',right-30,bottom+20);const pts=state.history.filter(p=>p.time>=Date.now()-3600000),start=Date.now()-3600000;for(const [key,color] of [['contator','#57d7ed'],['pressostato','#ffc66b']]){if(!pts.length)continue;ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();let prevY=bottom-pts[0][key]*(bottom-top);ctx.moveTo(left+(pts[0].time-start)/3600000*(right-left),prevY);for(let i=1;i<pts.length;i++){const x=left+(pts[i].time-start)/3600000*(right-left),y=bottom-pts[i][key]*(bottom-top);ctx.lineTo(x,prevY);ctx.lineTo(x,y);prevY=y}ctx.lineTo(right,prevY);ctx.stroke()}}
 function simChange(data,message){if(state.mode!=='simulation')return;if(data.pressostato===false){data.contator=false;message='Pressostato sem água: bomba desligada automaticamente por proteção (simulação)'}if(data.contator===true&&!state.pressostato){log('Partida bloqueada: pressostato sem água','PROTEÇÃO');render();return}Object.assign(state,data);log(message,'TESTE');history();render()}
 function simulation(){if(state.client){state.client.end(true);state.client=null}Object.assign(state,{mode:'simulation',contator:false,pressostato:true,protecaoOk:true,causaFalha:'NENHUMA',lora:true,rssi:-82,mqtt:false,lastPacket:0});state.history=[];log('Simulação iniciada','TESTE');history();render()}
+function readPumpProtection(d,allowed){
+ const protectionSignals=[d.protecao_ok,d.termico_ok,d.energia_ok].filter(v=>allowed.includes(v));
+ const pumpFault=allowed.includes(d.falha_bomba)&&asBool(d.falha_bomba);
+ const pumpStatus=typeof d.status_bomba==='string'?d.status_bomba.trim().toUpperCase():'';
+ return pumpFault||pumpStatus==='FALHA_BOMBA'||protectionSignals.some(v=>!asBool(v))?false:
+   protectionSignals.length?true:allowed.includes(d.falha_bomba)?!asBool(d.falha_bomba):null;
+}
 function telemetry(d,retained=false){
  if(!d||typeof d!=='object'||Array.isArray(d))throw Error('JSON inválido');
  const c=d.contator??d.contactor,p=d.pressostato??d.pressure_ok,allowed=[true,false,0,1,'0','1','true','false'];
- if(allowed.includes(d.gateway_online)&&!asBool(d.gateway_online)){state.gatewayOnline=false;state.deviceOnline=false;state.rssi=null;state.protecaoOk=null;state.lastPacket=0;state.lastSeq=null;render();return}
- // Mensagem retida positiva não comprova que o receptor continua ligado.
- if(retained){render();return}
+ if(allowed.includes(d.gateway_online)&&!asBool(d.gateway_online)){clearLastReading();state.gatewayOnline=false;state.deviceOnline=false;state.rssi=null;state.protecaoOk=null;state.lastPacket=0;state.lastSeq=null;render();return}
+ // A mensagem retida só preenche a leitura anterior. Não renova a sessão ao vivo.
+ if(retained){cacheBrokerReading(d,c,p,allowed);render();return}
  state.gatewayOnline=true;state.gatewaySeenAt=Date.now();
- if(d.online===false||d.online===0||d.online==='false'){if(!state.telemetryLostAt)state.telemetryLostAt=Date.now();if(Date.now()-state.telemetryLostAt>=10000){state.deviceOnline=false;state.rssi=null;state.protecaoOk=null;}render();return}
+ if(d.online===false||d.online===0||d.online==='false'){clearLastReading();if(!state.telemetryLostAt)state.telemetryLostAt=Date.now();if(Date.now()-state.telemetryLostAt>=10000){state.deviceOnline=false;state.rssi=null;state.protecaoOk=null;}render();return}
  if(!allowed.includes(c)||!allowed.includes(p))throw Error('Contator ou pressostato ausente/inválido');
  // Retained MQTT antigo não pode ser confundido com leitura atual.
  // sent_at é a hora UTC do gateway (NTP); tolerância 5s para relógios.
@@ -590,10 +613,10 @@ function telemetry(d,retained=false){
  const maxAge=Math.max(5,Number($('timeout').value)||30)*1000;
  if(Number.isFinite(sent)&&sent>1700000000&&Date.now()-sent*1000>maxAge+5000){
    state.deviceOnline=false;state.rssi=null;state.protecaoOk=null;
-   log('Telemetria retida ou antiga ignorada','COMUNICAÇÃO');render();return;
+   clearLastReading();log('Telemetria retida ou antiga ignorada','COMUNICAÇÃO');render();return;
  }
  if(Number.isFinite(Number(d.lora_age_ms))&&d.lora_age_ms!==null&&Number(d.lora_age_ms)>35000){
-   state.deviceOnline=false;state.rssi=null;state.protecaoOk=null;
+   clearLastReading();state.deviceOnline=false;state.rssi=null;state.protecaoOk=null;
    render();return;
  }
  const seq=Number(d.seq),up=Number(d.uptime_ms);
@@ -607,13 +630,10 @@ function telemetry(d,retained=false){
  const prevC=state.contator,prevP=state.pressostato,prevT=state.protecaoOk;
  state.deviceOnline=true;state.contator=asBool(c);state.pressostato=asBool(p);
  // Compatibilidade com a telemetria do receptor: falha eletrica independente do pressostato.
- const protectionSignals=[d.protecao_ok,d.termico_ok,d.energia_ok].filter(v=>allowed.includes(v));
- const pumpFault=allowed.includes(d.falha_bomba)&&asBool(d.falha_bomba);
- const pumpStatus=typeof d.status_bomba==='string'?d.status_bomba.trim().toUpperCase():'';
- state.protecaoOk=pumpFault||pumpStatus==='FALHA_BOMBA'||protectionSignals.some(v=>!asBool(v))?false:
-   protectionSignals.length?true:allowed.includes(d.falha_bomba)?!asBool(d.falha_bomba):null;
+ state.protecaoOk=readPumpProtection(d,allowed);
  state.causaFalha=typeof d.causa_falha==='string'?d.causa_falha:'NENHUMA';
  const rawR=d.rssi??d.lora_rssi,rawS=d.lora_snr??d.snr;const r=rawR==null||rawR===''?NaN:Number(rawR),sn=rawS==null||rawS===''?NaN:Number(rawS);state.rssi=Number.isFinite(r)&&r>=-150&&r<=0?r:null;state.snr=Number.isFinite(sn)&&sn>=-40&&sn<=40?sn:null;if(changed&&state.rssi!==null&&state.snr!==null)recordSignal(state.rssi,state.snr);
+ if(changed)cacheLiveReading(d);
  if(prevC!==state.contator)log('Contator '+(state.contator?'ligado':'desligado'),'ESTADO');
  if(prevP!==state.pressostato)log('Pressostato '+(state.pressostato?'com água':'sem água'),'ESTADO');
  if(prevT!==state.protecaoOk&&state.protecaoOk!==null)log('Proteção elétrica '+(state.protecaoOk?'normal':'aberta'),'ESTADO');
@@ -636,11 +656,90 @@ function message(s){
 
 const MQTT_PREF_KEY='agua_bairro_emqx_config_v1';
 const ROLE_KEY='agua_bairro_role_v1';
+const LAST_READING_TTL=30000;
+let lastReadingKey='', lastReading=null;
+function readingKey(config){
+  const host=String(config?.host||'').trim().toLowerCase();
+  const topic=String(config?.topic||'').trim();
+  const port=Number(config?.port);
+  const path=String(config?.path||'/mqtt').trim()||'/mqtt';
+  if(!host||!topic||!Number.isInteger(port)||port<1||port>65535)return '';
+  return 'agua_bairro_ultima_leitura_v1:'+JSON.stringify([host,port,path,topic]);
+}
+function loadLastReading(config){
+  lastReadingKey=readingKey(config);
+  readStoredReading();
+}
+function readStoredReading(){
+  lastReading=null;
+  if(!lastReadingKey)return;
+  try{
+    const saved=JSON.parse(localStorage.getItem(lastReadingKey)||'null');
+    if(saved&&Number.isFinite(saved.at)&&typeof saved.contator==='boolean'&&
+       typeof saved.pressostato==='boolean'&&[true,false,null].includes(saved.protecaoOk)) lastReading=saved;
+  }catch(e){}
+}
+function primeLastReading(){
+  if(location.hash.startsWith('#emqx='))return;
+  try{
+    const prefs=JSON.parse(localStorage.getItem(MQTT_PREF_KEY)||'null');
+    if(prefs?.autoConnect)loadLastReading(prefs);
+  }catch(e){}
+}
+function cacheLiveReading(d){
+  if(!lastReadingKey||state.mode!=='mqtt'||!state.mqtt||!state.deviceOnline)return;
+  const now=Date.now();
+  const deviceAge=d.lora_age_ms==null?0:Number(d.lora_age_ms);
+  const sent=Number(d.sent_at);
+  const packetAt=Number.isFinite(sent)&&sent>1700000000?Math.min(now,sent*1000):now;
+  const at=Math.min(state.lastPacket,packetAt)-(Number.isFinite(deviceAge)&&deviceAge>0?deviceAge:0);
+  if(!Number.isFinite(at)||at<=0||now-at>=LAST_READING_TTL)return;
+  lastReading={at,contator:state.contator,pressostato:state.pressostato,protecaoOk:state.protecaoOk};
+  if($('rememberMqtt').checked){
+    try{localStorage.setItem(lastReadingKey,JSON.stringify(lastReading));}catch(e){}
+  }
+}
+function cacheBrokerReading(d,c,p,allowed){
+  if(!state.mqtt||state.gatewayOnline===false||d.device!=='BOMBA_01'||
+     !allowed.includes(d.gateway_online)||!asBool(d.gateway_online))return;
+  const now=Date.now(), sent=d.sent_at, loraAge=d.lora_age_ms;
+  if(!Number.isSafeInteger(sent)||sent<1700000000)return;
+  const sentMs=sent*1000;
+  const publicationAge=now-sentMs;
+  if(publicationAge < -5000 || publicationAge >= 15000)return;
+  if(!allowed.includes(d.online)||!asBool(d.online)){
+    if(lastReading&&lastReading.at<=sentMs)clearLastReading();
+    return;
+  }
+  if(!allowed.includes(c)||!allowed.includes(p)||
+     !Number.isSafeInteger(loraAge)||loraAge<0)return;
+  const at=Math.min(now,sentMs)-loraAge;
+  if(now-at>=LAST_READING_TTL || (lastReading&&lastReading.at>at))return;
+  const signal=d.lora_rssi??d.rssi;
+  const rssi=typeof signal==='number'&&Number.isFinite(signal)&&signal>=-150&&signal<=0?signal:null;
+  lastReading={at,contator:asBool(c),pressostato:asBool(p),protecaoOk:readPumpProtection(d,allowed),rssi,fromBroker:true};
+  if(lastReadingKey&&$('rememberMqtt').checked){
+    try{localStorage.setItem(lastReadingKey,JSON.stringify(lastReading));}catch(e){}
+  }
+}
+function clearLastReading(){
+  lastReading=null;
+  if(lastReadingKey)try{localStorage.removeItem(lastReadingKey);}catch(e){}
+}
+function getRecentReading(now=Date.now()){
+  if(state.mode!=='mqtt'||!lastReading||state.gatewayOnline===false)return null;
+  const age=now-lastReading.at;
+  return age>=0&&age<LAST_READING_TTL?lastReading:null;
+}
+primeLastReading();
+window.addEventListener('storage',e=>{
+  if(lastReadingKey&&e.key===lastReadingKey){readStoredReading();render();}
+});
 let accessRole=localStorage.getItem(ROLE_KEY)==='admin'?'admin':'viewer';
 function updateAccessUI(){const admin=accessRole==='admin';const t=$('tabTechnical');if(t)t.hidden=!admin;const share=$('shareQrBtn');if(share)share.hidden=!(admin&&state.mqtt&&state.client&&state.client.connected);const scan=$('scanQrBtn');if(scan)scan.hidden=admin;const label=$('accessRoleLabel');if(label)label.textContent=admin?'Administrador':'Visualização';if(!admin&&$('technical')&&!$('technical').classList.contains('hidden'))showTech(false);}
 function setAccessRole(role){accessRole=role==='admin'?'admin':'viewer';try{localStorage.setItem(ROLE_KEY,accessRole)}catch(e){}updateAccessUI();}
 function saveMqttSettings(){
-  if(!$('rememberMqtt').checked){try{localStorage.removeItem(MQTT_PREF_KEY)}catch(e){}return;}
+  if(!$('rememberMqtt').checked){clearLastReading();try{localStorage.removeItem(MQTT_PREF_KEY)}catch(e){}return;}
   const settings={host:$('broker').value.trim(),port:$('wssPort').value,path:$('wssPath').value,username:$('username').value,password:$('password').value,topic:$('topic').value,timeout:$('timeout').value,autoConnect:true};
   try{localStorage.setItem(MQTT_PREF_KEY,JSON.stringify(settings))}catch(e){message('O navegador não permitiu salvar os dados. A conexão funcionará apenas nesta sessão.');}
 }
@@ -670,7 +769,7 @@ function importPairingFromQr(){
     return true;
   }catch(e){message('Não foi possível importar o QR Code: '+e.message);return false;}
 }
-function connect(){pumpStatsData=null;state.snr=null;const host=$('broker').value.trim(),port=Number($('wssPort').value),path=$('wssPath').value.trim()||'/mqtt',topic=$('topic').value.trim(),username=$('username').value,password=$('password').value;if(!/^[a-z0-9.-]+$/i.test(host)||!Number.isInteger(port)||port<1||port>65535||!/^\/[a-z0-9/_-]*$/i.test(path)){message('Não foi possível conectar: confira o servidor e informe a PORTA WSS correta do EMQX. A porta 8883 é MQTT/TLS para o ESP32, não a porta do navegador.');return}const url='wss://'+host+':'+port+path;if(!topic||/[#+]/.test(topic)){message('Informe um tópico específico sem curingas.');return}if(!window.mqtt){message('Biblioteca MQTT não carregou. Verifique a internet, bloqueadores de scripts e atualize a página.');return}saveMqttSettings();if(state.client){state.client.end(true);state.client=null}Object.assign(state,{mode:'mqtt',mqtt:false,lastPacket:0,deviceOnline:false,gatewayOnline:null,gatewaySeenAt:0,gatewayWaitAt:0,lastSeq:null,lastGatewayUptime:null});render();let client;try{client=window.mqtt.connect(url,{clientId:'agua-bairro-'+Math.random().toString(36).slice(2,10),username,password,clean:true,reconnectPeriod:5000,connectTimeout:10000,protocolVersion:4});}catch(e){message('Não foi possível iniciar a conexão: '+e.message);return;}state.client=client;let lastMqttError='';message('Tentando conectar em '+url+' …');client.on('connect',()=>{if(state.client!==client)return;lastMqttError='';state.mqtt=true;state.mqttLostAt=0;state.gatewayWaitAt=Date.now();state.gatewaySeenAt=0;state.gatewayOnline=null;state.deviceOnline=false;state.lastPacket=0;state.lastSeq=null;message('Conectado. Aguardando telemetria.');log('MQTT conectado','REDE');client.subscribe(topic+"/stats",{qos:0},(e,granted)=>{statsSubscriptionError=e?e.message:(!granted||granted.some(g=>g.qos===128)?"Assinatura recusada pelo EMQX":"");drawStats();});client.subscribe(topic,{qos:0},e=>{if(e)message('Conectado, mas falhou a assinatura do tópico: '+e.message)});render()});client.on('message',(t,buf,packet)=>{if(state.client!==client)return;if(t===topic+"/stats"){try{receiveStats(JSON.parse(buf.toString()))}catch(e){statsSubscriptionError="Mensagem de estatísticas inválida: "+e.message;drawStats();}return}if(t!==topic)return;try{telemetry(JSON.parse(buf.toString()),!!packet?.retain)}catch(e){log('Mensagem ignorada: '+e.message,'ERRO')}});client.on('close',()=>{if(state.client!==client)return;state.mqtt=false;if(!state.mqttLostAt)state.mqttLostAt=Date.now();if(!lastMqttError)message('Conexão fechada. Confira a porta WSS, as credenciais e a rede.');render()});client.on('reconnect',()=>{if(state.client!==client)return;state.mqtt=false;if(!state.mqttLostAt)state.mqttLostAt=Date.now();if(!lastMqttError)message('Reconectando…');render()});client.on('error',e=>{if(state.client!==client)return;lastMqttError='Erro de conexão MQTT: '+e.message;message(lastMqttError);render()})}
+function connect(){pumpStatsData=null;state.snr=null;const host=$('broker').value.trim(),port=Number($('wssPort').value),path=$('wssPath').value.trim()||'/mqtt',topic=$('topic').value.trim(),username=$('username').value,password=$('password').value;if(!/^[a-z0-9.-]+$/i.test(host)||!Number.isInteger(port)||port<1||port>65535||!/^\/[a-z0-9/_-]*$/i.test(path)){message('Não foi possível conectar: confira o servidor e informe a PORTA WSS correta do EMQX. A porta 8883 é MQTT/TLS para o ESP32, não a porta do navegador.');return}const url='wss://'+host+':'+port+path;if(!topic||/[#+]/.test(topic)){message('Informe um tópico específico sem curingas.');return}if(!window.mqtt){message('Biblioteca MQTT não carregou. Verifique a internet, bloqueadores de scripts e atualize a página.');return}loadLastReading({host,port,path,topic});saveMqttSettings();if(state.client){state.client.end(true);state.client=null}Object.assign(state,{mode:'mqtt',mqtt:false,lastPacket:0,deviceOnline:false,gatewayOnline:null,gatewaySeenAt:0,gatewayWaitAt:0,lastSeq:null,lastGatewayUptime:null});render();let client;try{client=window.mqtt.connect(url,{clientId:'agua-bairro-'+Math.random().toString(36).slice(2,10),username,password,clean:true,reconnectPeriod:5000,connectTimeout:10000,protocolVersion:4});}catch(e){message('Não foi possível iniciar a conexão: '+e.message);return;}state.client=client;let lastMqttError='';message('Tentando conectar em '+url+' …');client.on('connect',()=>{if(state.client!==client)return;lastMqttError='';state.mqtt=true;state.mqttLostAt=0;state.gatewayWaitAt=Date.now();state.gatewaySeenAt=0;state.gatewayOnline=null;state.deviceOnline=false;state.lastPacket=0;state.lastSeq=null;message('Conectado. Aguardando telemetria.');log('MQTT conectado','REDE');client.subscribe(topic+"/stats",{qos:0},(e,granted)=>{statsSubscriptionError=e?e.message:(!granted||granted.some(g=>g.qos===128)?"Assinatura recusada pelo EMQX":"");drawStats();});client.subscribe(topic,{qos:0},e=>{if(e)message('Conectado, mas falhou a assinatura do tópico: '+e.message)});render()});client.on('message',(t,buf,packet)=>{if(state.client!==client)return;if(t===topic+"/stats"){try{receiveStats(JSON.parse(buf.toString()))}catch(e){statsSubscriptionError="Mensagem de estatísticas inválida: "+e.message;drawStats();}return}if(t!==topic)return;try{telemetry(JSON.parse(buf.toString()),!!packet?.retain)}catch(e){log('Mensagem ignorada: '+e.message,'ERRO')}});client.on('close',()=>{if(state.client!==client)return;state.mqtt=false;if(!state.mqttLostAt)state.mqttLostAt=Date.now();if(!lastMqttError)message('Conexão fechada. Confira a porta WSS, as credenciais e a rede.');render()});client.on('reconnect',()=>{if(state.client!==client)return;state.mqtt=false;if(!state.mqttLostAt)state.mqttLostAt=Date.now();if(!lastMqttError)message('Reconectando…');render()});client.on('error',e=>{if(state.client!==client)return;lastMqttError='Erro de conexão MQTT: '+e.message;message(lastMqttError);render()})}
 setInterval(()=>{if(state.mode==='mqtt')render()},2000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(state.client&&!state.client.connected&&state.mqtt)message('Reconectando ao EMQX…');render()}});
 function showTech(tech){$('residents').classList.toggle('hidden',tech);$('technical').classList.toggle('hidden',!tech);$('tabResidents').setAttribute('aria-selected',String(!tech));$('tabTechnical').setAttribute('aria-selected',String(tech));if(tech)chart();window.scrollTo({top:0,behavior:'smooth'})}
@@ -698,7 +797,7 @@ $('techAuthCancel').onclick=closeTechAuth;
 techAuthOverlay.addEventListener('click',event=>{if(event.target===techAuthOverlay)closeTechAuth()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!techAuthOverlay.hidden)closeTechAuth()});
 $('tabResidents').onclick=()=>{techUnlocked=false;showTech(false)};
-$('tabTechnical').onclick=openTechAuth;$('togglePump').onclick=()=>simChange({contator:!state.contator},'Bomba alternada');$('togglePressure').onclick=()=>simChange({pressostato:!state.pressostato},'Pressostato alternado');$('toggleLora').onclick=()=>simChange({lora:!state.lora},'Comunicação LoRa alternada');$('simulateIncoherent').onclick=()=>{if(state.mode!=='simulation')return;state.protecaoOk=true;state.pressostato=false;state.contator=true;state.causaFalha='NENHUMA';log('Teste: pressostato SEM ÁGUA + contator LIGADO => VERIFICAR PROTEÇÃO (não é FALHA BOMBA)','TESTE');history();render()};$('simulatePumpFault').onclick=()=>{if(state.mode!=='simulation')return;state.protecaoOk=!state.protecaoOk;state.causaFalha=state.protecaoOk?'NENHUMA':'DISJUNTOR_OU_TERMICO';if(!state.protecaoOk)state.contator=false;log('Proteção elétrica '+(state.protecaoOk?'normalizada':'aberta: FALHA BOMBA')+'; pressostato '+(state.pressostato?'COM ÁGUA':'SEM ÁGUA')+' (inalterado)','TESTE');history();render()};$('resetSim').onclick=simulation;$('simulateBtn').onclick=simulation;$('connectBtn').onclick=connect;$('disconnectBtn').onclick=()=>{setAccessRole('viewer');try{localStorage.removeItem(MQTT_PREF_KEY)}catch(e){}$('rememberMqtt').checked=false;if(state.client){state.client.end(true);state.client=null}state.mqtt=false;state.deviceOnline=false;state.lastPacket=0;message('Desconectado manualmente.');render()};$('clearEvents').onclick=()=>{state.events=[];$('events').innerHTML='<p class="help">Nenhum evento nesta sessão.</p>'};window.addEventListener('resize',chart);setInterval(()=>{$('clock').textContent=panelDate(panelNow())+' '+panelTime(panelNow());render()},1000);setInterval(()=>{if(state.mode==='simulation'&&state.lora)history()},15000);$('clock').textContent=panelDate(panelNow())+' '+panelTime(panelNow());render();syncInternetClock();setInterval(syncInternetClock,30*60*1000);// A biblioteca MQTT foi carregada com defer: aguardar o evento load antes de tentar conectar.
+$('tabTechnical').onclick=openTechAuth;$('togglePump').onclick=()=>simChange({contator:!state.contator},'Bomba alternada');$('togglePressure').onclick=()=>simChange({pressostato:!state.pressostato},'Pressostato alternado');$('toggleLora').onclick=()=>simChange({lora:!state.lora},'Comunicação LoRa alternada');$('simulateIncoherent').onclick=()=>{if(state.mode!=='simulation')return;state.protecaoOk=true;state.pressostato=false;state.contator=true;state.causaFalha='NENHUMA';log('Teste: pressostato SEM ÁGUA + contator LIGADO => VERIFICAR PROTEÇÃO (não é FALHA BOMBA)','TESTE');history();render()};$('simulatePumpFault').onclick=()=>{if(state.mode!=='simulation')return;state.protecaoOk=!state.protecaoOk;state.causaFalha=state.protecaoOk?'NENHUMA':'DISJUNTOR_OU_TERMICO';if(!state.protecaoOk)state.contator=false;log('Proteção elétrica '+(state.protecaoOk?'normalizada':'aberta: FALHA BOMBA')+'; pressostato '+(state.pressostato?'COM ÁGUA':'SEM ÁGUA')+' (inalterado)','TESTE');history();render()};$('resetSim').onclick=simulation;$('simulateBtn').onclick=simulation;$('connectBtn').onclick=connect;$('disconnectBtn').onclick=()=>{clearLastReading();lastReadingKey='';setAccessRole('viewer');try{localStorage.removeItem(MQTT_PREF_KEY)}catch(e){}$('rememberMqtt').checked=false;if(state.client){state.client.end(true);state.client=null}state.mqtt=false;state.deviceOnline=false;state.lastPacket=0;message('Desconectado manualmente.');render()};$('clearEvents').onclick=()=>{state.events=[];$('events').innerHTML='<p class="help">Nenhum evento nesta sessão.</p>'};window.addEventListener('resize',chart);setInterval(()=>{$('clock').textContent=panelDate(panelNow())+' '+panelTime(panelNow());render()},1000);setInterval(()=>{if(state.mode==='simulation'&&state.lora)history()},15000);$('clock').textContent=panelDate(panelNow())+' '+panelTime(panelNow());render();syncInternetClock();setInterval(syncInternetClock,30*60*1000);// Inicia a conexão assim que os scripts defer e a estrutura do painel estiverem prontos.
 // Caso a CDN demore, repetir a verificação por alguns segundos sem apagar as credenciais.
 function startSavedMqttConnection(){
   const imported=importPairingFromQr();
@@ -717,8 +816,8 @@ function startSavedMqttConnection(){
   attempt();
 }
 updateAccessUI();
-if(document.readyState==='complete')startSavedMqttConnection();
-else window.addEventListener('load',startSavedMqttConnection,{once:true});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startSavedMqttConnection,{once:true});
+else setTimeout(startSavedMqttConnection,0);
 </script>
 
 
