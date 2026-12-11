@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081523">
 <meta name="description" content="Painel comunitário de acompanhamento da estação de bombeamento de água.">
-<title>Nexora Telemetry | Água do Bairro</title>
+<title>Água do Bairro | Monitoramento comunitário</title>
 <style>
 :root{color-scheme:dark;--bg:#07121e;--panel:#102234;--panel2:#142b40;--line:#284259;--text:#edf7ff;--muted:#a3b8c9;--cyan:#57d7ed;--green:#45d8a3;--yellow:#ffc66b;--red:#ff7882;--radius:20px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#12334b 0%,transparent 48%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.4;cursor:not-allowed}.wrap{max-width:1220px;margin:auto;padding:0 22px}header{background:#0b1b2bed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.brand-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#17485c;color:#78edff;font-size:25px}.brand strong{font-size:18px;letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.topright{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 11px;color:var(--muted);font-size:12px;background:#13283b}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--yellow);margin-right:6px}.dot.green{background:var(--green)}.dot.red{background:var(--red)}.nav{display:flex;gap:8px;padding:0 0 14px}.tab{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:12px;padding:9px 17px;font-weight:700}.tab[aria-selected=true]{background:#17384d;border-color:#31627a;color:#fff}.hero{padding:38px 0 20px}.eyebrow{font-size:12px;color:var(--cyan);text-transform:uppercase;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(29px,4.3vw,49px);line-height:1.13;letter-spacing:-1.6px;margin:10px 0}.hero p{color:var(--muted);max-width:720px;margin:0}.notice{border:1px solid #8b6d36;background:#382d1b;color:#ffe3ab;border-radius:14px;padding:12px 16px;margin:18px 0;font-weight:650}.notice.live{background:#153b35;border-color:#397c68;color:#a4f4d8}.grid{display:grid;gap:17px}.overview{grid-template-columns:1.4fr 1fr 1fr}.card{background:linear-gradient(145deg,#12283b,#0d1e2f);border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:0 15px 40px #00000018}.card h2,.card h3{margin:0 0 12px}.card h2{font-size:20px}.card h3{font-size:16px}.kicker{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800}.big{font-size:clamp(24px,3vw,38px);font-weight:850;letter-spacing:-.9px;line-height:1.2;margin:12px 0}.description{color:var(--muted);font-size:13px}.state-good{color:var(--green)}.state-warn{color:var(--yellow)}.state-bad{color:var(--red)}.state-info{color:var(--cyan)}.mainstatus{position:relative;overflow:hidden;background:linear-gradient(135deg,#153e4a,#12293a)}.mainstatus:after{content:'◉';font-size:170px;position:absolute;right:-25px;top:-45px;color:#ffffff08;pointer-events:none}.section{margin:25px 0}.sectiontitle{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 15px}.sectiontitle h2{font-size:21px;margin:0}.sectiontitle small{color:var(--muted)}.columns{grid-template-columns:1.6fr 1fr}.steps{display:flex;align-items:stretch;gap:9px}.step{background:#152d41;border:1px solid #31516a;border-radius:15px;flex:1;min-width:0;text-align:center;padding:18px 7px}.step .emoji{font-size:29px;display:block;margin-bottom:8px}.step b{font-size:13px;display:block}.step small{font-size:11px;color:var(--muted);display:block;margin-top:5px}.arrow{align-self:center;color:var(--cyan);font-size:22px}.subnote{font-size:12px;color:var(--muted);margin:16px 0 0}.stack{display:grid;gap:13px}.infoitem{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px}.infoitem:last-child{border:0}.infoitem span{color:var(--muted)}.infoitem strong{text-align:right}.alert{border:1px solid #446174;background:#142d40;border-radius:13px;padding:14px;margin-bottom:9px}.alert strong{display:block}.alert small{display:block;color:var(--muted);margin-top:4px}.alert.danger{border-color:#94505a;background:#38212e}.alert.warning{border-color:#8b6d36;background:#352c23}.alert.ok{border-color:#2c6d61;background:#12372f}.buttons{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid #3a6177;background:#183a50;color:#f1fbff;border-radius:12px;padding:11px 15px;font-weight:750}.btn.primary{background:#55d4e6;border-color:#55d4e6;color:#062231}.btn:hover:not(:disabled){filter:brightness(1.13)}.foot{padding:30px 0 45px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:35px}.hidden{display:none!important}.techgrid{grid-template-columns:repeat(4,1fr)}.techval{font-size:25px;font-weight:850;margin:9px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input{width:100%;background:#071929;border:1px solid #38536b;border-radius:10px;padding:12px;color:white;min-width:0}.span2{grid-column:span 2}.help{font-size:12px;color:var(--muted)}.events{max-height:330px;overflow:auto}.event{display:flex;gap:13px;border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}.event time{color:var(--muted);white-space:nowrap}.event b{margin-left:auto;font-size:10px;color:var(--cyan)}canvas{width:100%;height:220px;display:block}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.swatch{display:inline-block;width:12px;height:4px;background:var(--cyan);vertical-align:middle;margin-right:6px}.swatch.pressure{background:var(--yellow)}.tiny{font-size:11px;color:var(--muted)}@media(max-width:850px){.overview,.columns{grid-template-columns:1fr}.techgrid{grid-template-columns:repeat(2,1fr)}.head{padding:13px 0}.topright .clock{display:none}}@media(max-width:540px){.wrap{padding:0 14px}.brand strong{font-size:15px}.brand small{font-size:9px}.brand-icon{width:39px;height:39px}.topright .pill{font-size:10px;padding:6px 8px}.hero{padding-top:25px}.card{padding:18px}.steps{flex-direction:column}.arrow{transform:rotate(90deg)}.step{padding:12px}.step .emoji{display:inline;margin-right:8px}.step b{display:inline}.step small{margin:2px 0 0}.techgrid,.formgrid{grid-template-columns:1fr}.span2{grid-column:auto}.sectiontitle{align-items:start;flex-direction:column}.nav .tab{flex:1;padding:9px 8px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -220,6 +220,74 @@ html,body{max-width:100%;overflow-x:clip} .wrap,.grid,.card,.flowcard,.header-me
 @media(max-width:600px){#residents #flowTag{font-size:16px}#residents .flow-bottom{font-size:15px}#publicAlerts .alert small{font-size:13px}}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
+<script>
+(() => {
+  let promptDeInstalacao;
+  let pareado = false;
+  let mostrouAviso = false;
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(navigator.userAgent);
+  const instalado = () => navigator.standalone ||
+    matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+
+  function atualizarAviso() {
+    const dialogo = document.getElementById('instalarPainelBomba');
+    if (!dialogo || !pareado || instalado() || document.hidden || !window.isSecureContext) return;
+    const botao = document.getElementById('instalarBombaBtn');
+    const ajuda = document.getElementById('instalarBombaAjuda');
+    botao.hidden = !promptDeInstalacao;
+    ajuda.hidden = !!promptDeInstalacao;
+    if (!promptDeInstalacao) {
+      ajuda.textContent = ios
+        ? 'No Safari, toque em Compartilhar → Adicionar à Tela de Início. Ative Abrir como App da Web, se essa opção aparecer, e toque em Adicionar.'
+        : 'Se o botão de instalação não aparecer, abra o link no Chrome e use o menu ⋮ → Instalar app ou Adicionar à tela inicial.';
+    }
+    if (mostrouAviso || (!promptDeInstalacao && !ios && !android)) return;
+    mostrouAviso = true;
+    dialogo.showModal();
+
+    botao.onclick = async () => {
+      const evento = promptDeInstalacao;
+      if (!evento) return;
+      promptDeInstalacao = null;
+      dialogo.close();
+      try {
+        await evento.prompt();
+      } catch {
+        atualizarAviso();
+        dialogo.showModal();
+      }
+    };
+  }
+
+  window.addEventListener('beforeinstallprompt', evento => {
+    if (!pareado && !location.hash.startsWith('#emqx=')) return;
+    evento.preventDefault();
+    promptDeInstalacao = evento;
+    atualizarAviso();
+  });
+  window.addEventListener('bomba-pareamento-importado', () => {
+    pareado = true;
+    if (promptDeInstalacao || ios) atualizarAviso();
+    else setTimeout(atualizarAviso, 1800);
+  });
+  window.addEventListener('appinstalled', () => {
+    promptDeInstalacao = null;
+    mostrouAviso = true;
+    const dialogo = document.getElementById('instalarPainelBomba');
+    if (dialogo?.open) dialogo.close();
+  });
+  document.addEventListener('visibilitychange', atualizarAviso);
+})();
+</script>
+<style>
+#instalarPainelBomba{position:fixed;inset:0;width:min(440px,calc(100% - 24px));margin:auto;padding:20px;border:1px solid #3d6d84;border-radius:16px;background:#10283b;color:#fff}
+#instalarPainelBomba::backdrop{background:#06121dbb}
+#instalarPainelBomba h2{margin:0 0 8px;font-size:1.18rem}
+#instalarPainelBomba form{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#instalarPainelBomba [hidden]{display:none}
+</style>
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -381,6 +449,10 @@ main.wrap{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 }
 </style>
 <style id="inlet-pipe-animation">
+#flowCard.snapshot-flow .pipe-water,#flowCard.snapshot-flow #inletDryTrace,
+#flowCard.snapshot-flow .impeller-blades,#flowCard.snapshot-flow #pumpLamp,#flowCard.snapshot-flow #pressureLamp{
+  animation:none!important
+}
 #residents .reading-saved::after{content:"Última leitura";display:block;font-size:11px;font-weight:650;color:var(--muted);margin-top:4px}
 #flowCard #inletInterior,#flowCard #inletWaterFill,#flowCard #inletDryTrace{
   fill:none;stroke-linecap:round;pointer-events:none
@@ -419,138 +491,9 @@ main.wrap{padding-bottom:max(20px,env(safe-area-inset-bottom))}
   }
 }
 </style>
-<style id="estilo-painel-agua">
-  body { background:#edf4f7; color:#122d3c; }
-  body > header {
-    position:relative; border:0; background:#12394d; color:#fff;
-    border-radius:20px; margin:12px auto 0; width:min(calc(100% - 24px),1236px);
-    box-shadow:0 5px 20px #173c5020;
-  }
-  body > header .wrap { padding-inline:clamp(12px,2vw,22px); }
-  body > header .head { padding-block:12px 8px; min-height:0; }
-  body > header .brand strong { color:#fff; }
-  body > header .brand small { color:#c6dde6; }
-  body > header .brand-icon { background:#ffffff17; color:#b5efff; }
-  body > header .topright .header-metric {
-    background:#ffffff13; border-color:#ffffff32; border-radius:9px; color:#fff;
-  }
-  body > header .metric-label, body > header .metric-value, body > header .source-compact { color:#e2eff4; }
-  body > header .source-compact { background:#ffffff13; border-color:#ffffff32; }
-  body > header .nav { gap:6px; padding-bottom:10px; }
-  body > header .nav .tab {
-    min-height:38px; border:1px solid #ffffff36; border-radius:10px;
-    background:#ffffff16; color:#fff; font-weight:700;
-  }
-  body > header .nav .tab:hover { background:#ffffff2b; }
-  body > header .nav .tab[aria-selected="true"] { border-color:#addef0; background:#dff3fb; color:#12394d; }
-  body > header #accessRoleLabel { color:#e2eff4; }
-  #residents, body #statsModal {
-    --panel:#fff; --panel2:#eff6f9; --line:#dce8ee; --text:#122d3c;
-    --muted:#496573; --cyan:#08698c; --green:#18714f; --yellow:#91500e; --red:#b5233b;
-    color:var(--text); color-scheme:light;
-  }
-  #residents .card {
-    background:#fff; border:1px solid #dce8ee; border-radius:20px;
-    box-shadow:0 5px 20px #173c5010;
-  }
-  #residents .flow-first { margin-top:14px; }
-  #residents #flowCard { padding:clamp(9px,1.65vw,18px); }
-  #residents #flowCard .flow-scroll {
-    background:#102638; border:1px solid #2d556b; border-radius:14px; overflow:hidden;
-  }
-  #residents #flowTag {
-    color:#12394d; background:#edf5f8; border:1px solid #d6e7ee;
-    border-radius:10px; padding:6px 11px; letter-spacing:.015em;
-  }
-  #residents #flowCard.flowing #flowTag { color:#17644a; background:#e8f7ef; border-color:#c2e8d3; }
-  #residents #flowCard.alertflow #flowTag { color:#814509; background:#fff2de; border-color:#f3d6ab; }
-  #residents #flowCard.pumpfault #flowTag { color:#912038; background:#ffebee; border-color:#efbbc6; }
-  #residents #flowCard .flow-bottom, #residents #flowCard .flow-bottom strong { color:#203e4e; }
-  #residents #flowCard .flow-disclaimer, #residents #flowCard .status-light-legend { color:#496573; }
-  #residents>.overview { gap:12px; margin-top:14px; }
-  #residents .overview .kicker { color:#496573; letter-spacing:.055em; }
-  #residents .overview .mainstatus { background:#e8f5fa; border-inline-start:4px solid #1183a7; }
-  #residents .overview .mainstatus:after { content:none; }
-  #residents .columns h2 { color:#12394d; }
-  #residents .alert { background:#eef6fa; border-color:#d5e7ef; }
-  #residents .alert.ok { color:#19664a; background:#eaf7ef; border-color:#c4e8d4; }
-  #residents .alert.warning { color:#854909; background:#fff4e4; border-color:#efd7b2; }
-  #residents .alert.danger { color:#94233d; background:#ffedef; border-color:#f1c1ca; }
-  #technical .card, #technical .hero { color:#edf7ff; }
-  #technical .hero h1 { color:#12394d; }
-  #technical .hero p, #technical .hero .eyebrow { color:#496573; }
-  body #statsModal {
-    background:#fff; border-color:#dce8ee; border-radius:20px;
-    box-shadow:0 18px 70px #102a4260;
-  }
-  body #statsModal::backdrop { background:#102c42a8; }
-  body #statsModal .statsModalHeader {
-    padding:14px clamp(12px,2.5vw,22px); background:#12394d;
-    border-color:#12394d; color:#fff;
-  }
-  body #statsModal .statsModalHeader button {
-    border:1px solid #ffffff47; border-radius:10px; background:#ffffff18; color:#fff;
-  }
-  body #statsModal .statsToolbar, body #statsModal .statsChartCard,
-  body #statsModal .statsMetrics .statsMetric, body #statsModal .statsDayDetails {
-    background:#f1f7fa; border:1px solid #dce8ee; color:#17384a; border-radius:12px;
-  }
-  body #statsModal #statsSummary .statsMetric:first-child {
-    background:#e8f5fa; border-color:#bedee9;
-  }
-  body #statsModal .statsSectionTitle { color:#12394d; }
-  body #statsModal select, body #statsModal input, body #statsModal #statsExport {
-    color:#163f54; background:#fff; border:1px solid #bcd2df; border-radius:9px;
-  }
-  body #statsModal #statsExport { padding-inline:12px; }
-  body #statsModal #statsAlarm:not(:empty) { background:#fff3df; color:#86480d; }
-  body #statsModal .statsRing div { background:#fff; color:#12394d; }
-  footer.foot { color:#496573; border-color:#dce8ee; }
-  #residents :focus-visible, body #statsModal :focus-visible {
-    outline:3px solid #0098c0; outline-offset:3px;
-  }
-  @media(max-width:600px) {
-    body > header { width:calc(100% - 16px); margin-top:8px; border-radius:16px; }
-    body > header .head { padding-top:9px; }
-    body > header .nav { flex-wrap:wrap; }
-    body > header .nav .tab { padding-inline:8px; }
-    #residents .card { border-radius:15px; }
-    #residents .flow-first { margin-top:9px; }
-    body #statsModal { border-radius:15px; }
-  }
-</style>
-<style id="nexora-logo-header">
-
-.logo-nexora {
-  display:block;
-  flex:none;
-  width:112px;
-  height:56px;
-  object-fit:contain;
-  border-radius:9px;
-  background:#fff;
-}
-@media(max-width:600px) {
-  .logo-nexora { width:96px; height:48px; border-radius:7px; }
-}
-body > header .brand { gap:12px; }
-body > header .brand small { display:block; }
-</style>
-<style id="notificacoes-topo-bomba">
-  #modalAvisosBomba { color-scheme:light; width:min(440px,calc(100% - 24px)); max-height:calc(100dvh - 24px); border:1px solid #dce8ee; border-radius:18px; padding:0; color:#17384a; background:#fff; box-shadow:0 18px 70px #102a4260; }
-  #modalAvisosBomba::backdrop { background:#102c42a8; }
-  .avisos-bomba-cabecalho { display:flex; gap:10px; align-items:center; justify-content:space-between; padding:12px 16px; background:#12394d; color:#fff; }
-  .avisos-bomba-cabecalho h2 { margin:0; font-size:1.05rem; }
-  #fecharAvisosBomba { width:36px; height:36px; border:1px solid #ffffff47; border-radius:9px; background:#ffffff18; color:#fff; font-size:1.35rem; }
-  .avisos-bomba-conteudo { padding:14px; }
-  #modalAvisosBomba #localNotifyCard { margin:0; background:#f1f7fa; border:1px solid #dce8ee; }
-  #modalAvisosBomba #localNotifyCard p, #modalAvisosBomba #localNotifyStatus { color:#496573; }
-  #modalAvisosBomba #localNotifyCard h3 { display:none; }
-  #modalAvisosBomba #localNotifyButton { background:#086d89; color:#fff; border-color:#086d89; }
-</style>
 </head>
 <body>
-<header><div class="wrap"><div class="head"><div class="brand"><img class="logo-nexora" src="https://ik.imagekit.io/jc61mftbsg/logo-nexora.png" width="1774" height="887" alt="Nexora Telemetry" decoding="async"><div><strong>Água do Bairro</strong><small>Monitoramento da bomba</small></div></div><div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><span id="accessRoleLabel" style="font-size:12px;color:#9ccfff;margin-right:12px">Visualização</span><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabAvisosBomba" type="button" aria-haspopup="dialog" aria-controls="modalAvisosBomba">Notificações</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button></nav></div></header>
+<header><div class="wrap"><div class="head"><div class="brand"><div class="brand-icon" aria-hidden="true">💧</div><div><strong>Água do Bairro</strong><small>Monitoramento comunitário</small></div></div><div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><span id="accessRoleLabel" style="font-size:12px;color:#9ccfff;margin-right:12px">Visualização</span><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button></nav></div></header>
 <main class="wrap">
 <section id="residents">
 <section class="section flow-first"><div class="card flowcard" id="flowCard"><div class="flow-top"><span class="flow-tag" id="flowTag">● SEM TELEMETRIA</span></div>
@@ -633,7 +576,7 @@ body > header .brand small { display:block; }
 </div>
 <script>
 'use strict';
-const $=id=>document.getElementById(id),state={mode:'mqtt',contator:false,pressostato:false,lora:false,rssi:null,mqtt:false,client:null,lastPacket:0,history:[],events:[],deviceOnline:false,protecaoOk:null,causaFalha:'NENHUMA',lastSeq:null,lastGatewayUptime:null,mqttLostAt:0,gatewayOnline:null,gatewaySeenAt:0,gatewayWaitAt:0};let lastSignature='',lastAlarm='';
+const $=id=>document.getElementById(id),state={mode:'mqtt',contator:false,pressostato:false,lora:false,rssi:null,mqtt:false,client:null,lastPacket:0,history:[],events:[],deviceOnline:false,protecaoOk:null,causaFalha:'NENHUMA',lastSeq:null,lastGatewayUptime:null,mqttLostAt:0,telemetryLostAt:0,gatewayOnline:null,gatewaySeenAt:0,gatewayWaitAt:0};let lastSignature='',lastAlarm='';
 const fmt=ts=>ts?new Date(ts).toLocaleTimeString('pt-BR'):'—';const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asBool=v=>v===true||v===1||v==='1'||v==='true';
 // Relógio do painel sincronizado por HTTPS; fuso fixo de Brasília/Rio de Janeiro.
@@ -672,14 +615,18 @@ function log(message,kind='INFO'){state.events.unshift({time:Date.now(),message,
 const LORA_GRACE_MS=45000, MQTT_GRACE_MS=12000;
 function mqttAvailable(){return state.mqtt || (state.mqttLostAt>0 && Date.now()-state.mqttLostAt<MQTT_GRACE_MS)}
 function gatewayOffline(){return state.gatewayOnline===false||(Date.now()-(state.gatewaySeenAt||state.gatewayWaitAt||Date.now())>=35000)}
-function commStatus(){if(state.mode==='simulation')return {title:'SEM COMUNICAÇÃO',detail:'Comunicação simulada indisponível.'};if(!state.mqtt)return {title:mqttAvailable()?'EMQX RECONECTANDO':'EMQX DESCONECTADO',detail:'Painel sem conexão com o servidor MQTT.'};if(gatewayOffline())return {title:'RECEPTOR OFFLINE',detail:'Receptor desligado, sem internet ou sem comunicação MQTT.'};if(!state.gatewaySeenAt)return {title:'AGUARDANDO RECEPTOR',detail:'Aguardando confirmação de atividade do receptor.'};return {title:'SEM SINAL LORA',detail:'Receptor online, sem dados recentes do transmissor.'}}
-function valid(){return state.mode==='simulation'?state.lora:state.mqtt&&!gatewayOffline()&&state.deviceOnline&&state.lastPacket>0&&Date.now()-state.lastPacket<LORA_GRACE_MS}
+function commStatus(){if(state.mode==='simulation')return {title:'SEM COMUNICAÇÃO',detail:'Comunicação simulada indisponível.'};if(!mqttAvailable())return {title:'EMQX DESCONECTADO',detail:'Painel sem conexão com o servidor MQTT.'};if(gatewayOffline())return {title:'RECEPTOR OFFLINE',detail:'Receptor desligado, sem internet ou sem comunicação MQTT.'};if(!state.gatewaySeenAt)return {title:'AGUARDANDO RECEPTOR',detail:'Aguardando confirmação de atividade do receptor.'};return {title:'SEM SINAL LORA',detail:'Receptor online, sem dados recentes do transmissor.'}}
+function valid(){return state.mode==='simulation'?state.lora:mqttAvailable()&&!gatewayOffline()&&state.deviceOnline&&state.lastPacket>0&&Date.now()-state.lastPacket<LORA_GRACE_MS}
 
-function alarms(reading){
- if(!reading)return [{kind:'danger',...commStatus()}];
+function alarms(){
+ if(!valid()){
+   const recent=getRecentReading();
+   if(recent?.fromBroker&&state.mqtt)return [{kind:'warning',title:'Última leitura do receptor',detail:'O painel mostra o último pacote guardado no EMQX. A próxima leitura confirma o estado ao vivo.'}];
+   return [{kind:'danger',...commStatus()}];
+ }
  const a=[];
- if(reading.protecaoOk===false)a.push({kind:'danger',title:'FALHA BOMBA — Proteção elétrica aberta',detail:'Disjuntor desarmado ou relé térmico desarmado (contatos em série).'});
- if(!reading.pressostato)a.push({kind:reading.contator?'danger':'warning',title:reading.contator?'VERIFICAR PROTEÇÃO — Contator ligado sem água':'Sem água na entrada',detail:reading.contator?'O pressostato indica falta de água, mas o contator permanece ligado.':'O pressostato indica falta de água na tubulação de entrada.'});
+ if(state.protecaoOk===false)a.push({kind:'danger',title:'FALHA BOMBA — Proteção elétrica aberta',detail:'Disjuntor desarmado ou relé térmico desarmado (contatos em série).'});
+ if(!state.pressostato)a.push({kind:state.contator?'danger':'warning',title:state.contator?'VERIFICAR PROTEÇÃO — Contator ligado sem água':'Sem água na entrada',detail:state.contator?'O pressostato indica falta de água, mas o contator permanece ligado.':'O pressostato indica falta de água na tubulação de entrada.'});
  return a;
 }
 function history(){state.history.push({time:Date.now(),contator:state.contator?1:0,pressostato:state.pressostato?1:0});state.history=state.history.filter(e=>e.time>Date.now()-3600000).slice(-600);chart()}
@@ -688,7 +635,7 @@ function updateFlow(live,previous=null){
  const card=$('flowCard'),pumpFault=ok&&(view.protecaoOk===false),protectionFault=ok&&view.contator&&!view.pressostato;
  const running=ok&&view.contator&&view.pressostato&&!pumpFault,pressure=ok&&view.pressostato,fault=pumpFault||protectionFault;
  card.classList.toggle('flowing',running);card.classList.toggle('pressure-only',pressure&&!running);card.classList.toggle('alertflow',ok&&!view.pressostato);
- card.classList.toggle('pumpfault',fault);card.classList.toggle('unknownflow',!ok);
+ card.classList.toggle('pumpfault',fault);card.classList.toggle('unknownflow',!ok);card.classList.toggle('snapshot-flow',!!previous);
  $('flowTag').textContent=!ok?'● '+commStatus().title:pumpFault?'⚠ FALHA BOMBA':protectionFault?'⚠ VERIFICAR PROTEÇÃO':running?'● BOMBA LIGADA · ÁGUA DISPONÍVEL':!view.pressostato?'⚠ SEM ÁGUA · BOMBA PROTEGIDA':'● BOMBA DESLIGADA';
  $('flowMessage').textContent=!ok?commStatus().detail:pumpFault?('Disjuntor ou relé térmico desarmado'):protectionFault?'VERIFICAR PROTEÇÃO: contator ligado sem água':!view.pressostato?'Sem água na entrada':view.contator?'Bomba ligada':'Bomba desligada';
  $('svgPumpStatus').textContent=!ok?'SEM DADOS':pumpFault?'FALHA BOMBA':view.contator?'LIGADA':'DESLIGADA';
@@ -700,37 +647,24 @@ function updateFlow(live,previous=null){
  $('pumpLamp').setAttribute('aria-label',!ok?'Sem dados':pumpFault?'Falha bomba':protectionFault?'Verificar proteção':!view.pressostato?'Sem água':running?'Bomba ligada':'Bomba desligada');
  $('pumpAlarmBox').style.display=fault?'':'none';$('svgPumpStatus').style.display=fault?'none':'';
  $('pumpAlarmText').textContent=pumpFault?'⚠ FALHA BOMBA':'⚠ VERIFICAR PROTEÇÃO';$('pumpAlarmText').setAttribute('font-size',pumpFault?'17':'14');
- $('stepPressure').textContent=!ok?'Pressostato: sem dados':view.pressostato?'Água disponível':'Sem água';
-}function updateHeader(){
- const now=panelNow();
- $('headerDate').textContent=panelDate(now);
- $('headerTime').textContent=panelTime(now);
- const live=valid(),sim=state.mode==='simulation';
- const reading=live?state:getStartupReading();
- const r=reading?.rssi,hasRssi=Number.isFinite(r)&&r<=0&&r>=-150;
- let bars=0,label=sim?'SEM SINAL':commStatus().title;
- if(live&&sim){
-   label='SIMULADO';bars=3;
- }else if(hasRssi){
-   label=(r>=-75?'FORTE':r>=-95?'BOM':r>=-110?'FRACO':'MUITO FRACO')+' · '+r.toFixed(0)+' dBm';
-   bars=r>=-75?4:r>=-95?3:r>=-110?2:1;
- }else if(reading){
-   label='SEM RSSI';
+ if(previous){
+   $('flowTag').textContent='ÚLTIMA LEITURA · '+$('flowTag').textContent.replace(/^[●⚠] */,'');
+   $('flowMessage').textContent='Pacote guardado no EMQX · '+readingAge(previous)+' s atrás';
  }
- const h=$('loraHeader');
- h.classList.toggle('signal-bad',!reading);
- h.classList.toggle('signal-sim',sim&&live);
- $('loraHeaderText').textContent=label;
- for(const [i,b] of [...$('loraBars').children].entries())b.classList.toggle('active',i<bars);
-}
+ $('stepPressure').textContent=!ok?'Pressostato: sem dados':view.pressostato?'Água disponível':'Sem água';
+}function updateHeader(){const now=panelNow();$('headerDate').textContent=panelDate(now);$('headerTime').textContent=panelTime(now);const ok=valid(),sim=state.mode==='simulation',r=Number(state.rssi),hasRssi=Number.isFinite(r)&&r<=0&&r>=-150;let bars=0,label=state.mode==='simulation'?'SEM SINAL':commStatus().title;if(ok&&sim){label='SIMULADO';bars=3}else if(ok&&hasRssi){label=(r>=-75?'FORTE':r>=-95?'BOM':r>=-110?'FRACO':'MUITO FRACO')+' · '+r.toFixed(0)+' dBm';bars=r>=-75?4:r>=-95?3:r>=-110?2:1}else if(ok){label='SEM RSSI';bars=0}else if(state.mqtt){
+ const previous=getRecentReading();
+ if(previous?.fromBroker)label=Number.isFinite(previous.rssi)?'RECENTE · '+previous.rssi.toFixed(0)+' dBm':'LEITURA RECENTE';
+}const h=$('loraHeader');h.classList.toggle('signal-bad',!ok);h.classList.toggle('signal-sim',sim&&ok);$('loraHeaderText').textContent=label;for(const [i,b] of [...$('loraBars').children].entries())b.classList.toggle('active',i<bars)}
 function updateEmqxHeader(){const connected=mqttAvailable();const el=$('emqxHeader');el.classList.toggle('emqx-connected',connected);el.classList.toggle('emqx-disconnected',!connected);$('emqxHeaderText').textContent=state.mqtt?'CONECTADO':connected?'RECONEXÃO…':'DESCONECTADO';$('emqxIndicator').setAttribute('aria-label',connected?'Conectado':'Desconectado')}
-function render(){const shareBtn=$('shareQrBtn');if(shareBtn)shareBtn.hidden=!(accessRole==='admin'&&state.mqtt&&state.client&&state.client.connected);updateHeader();updateEmqxHeader();const ok=valid(),demo=state.mode==='simulation';const recent=!ok?getStartupReading():null;const reading=ok?state:recent,a=alarms(reading),critical=a.some(x=>x.kind==='danger');const brokerReading=state.mqtt&&recent?.fromBroker?recent:null;
+function render(){const shareBtn=$('shareQrBtn');if(shareBtn)shareBtn.hidden=!(accessRole==='admin'&&state.mqtt&&state.client&&state.client.connected);updateHeader();updateEmqxHeader();const ok=valid(),a=alarms(),critical=a.some(x=>x.kind==='danger'),demo=state.mode==='simulation';const recent=!ok?getRecentReading():null;const brokerReading=state.mqtt&&recent?.fromBroker?recent:null;
 let status,detail,cls;
-if(!reading){status=commStatus().title;detail=commStatus().detail+' Estado da bomba desconhecido.';cls='state-warn'}else if(reading.protecaoOk===false){status='FALHA BOMBA';detail='Disjuntor ou relé térmico desarmado.';cls='state-bad'}else if(critical){status='VERIFICAR PROTEÇÃO';detail='Contator ligado com indicação de falta de água.';cls='state-bad'}else if(a.length){status='Sem água — bomba protegida';detail='Sem água na entrada. Bomba desligada por proteção.';cls='state-warn'}else if(reading.contator){status='Bomba ligada';detail='Bomba ligada e pressão de entrada disponível.';cls='state-good'}else{status='Bomba desligada';detail='Bomba desligada no momento.';cls='state-info'}$('publicStatus').textContent=status;$('publicStatus').className='big '+cls;$('publicExplanation').textContent=detail;$('publicPump').textContent=!reading?'Sem dados':reading.protecaoOk===false?'FALHA BOMBA':reading.contator?'Ligada':'Desligada';
-$('publicPump').className='big '+(!reading?'state-warn':reading.protecaoOk===false?'state-bad':reading.contator?'state-good':'state-info');
-$('publicWater').textContent=!reading?'Sem dados':reading.pressostato?'COM ÁGUA':'SEM ÁGUA';
-$('publicWater').className='big '+(!reading?'state-warn':reading.pressostato?'state-good':'state-bad');
-updateFlow(ok,recent);$('publicAlerts').innerHTML=a.length?a.map(x=>`<div class="alert ${x.kind}"><strong>${esc(x.title)}</strong><small>${esc(x.detail)}</small></div>`).join(''):'<div class="alert ok"><strong>✓ Nenhum alerta detectado</strong><small>Os sinais monitorados não indicam falha no momento. Isso não garante água nas residências.</small></div>';$('publicPump').classList.toggle('reading-saved',!!recent);$('publicWater').classList.toggle('reading-saved',!!recent);$('sourceLabel').textContent=demo?'Demonstração':ok?'Dados atualizados':brokerReading?'Último pacote do receptor':recent?'Última leitura salva':'Sem telemetria';$('sourceDot').className='dot '+(demo?'':ok?'green':'red');$('lastUpdate').textContent=demo?'Dados simulados':ok?fmt(state.lastPacket):recent?fmt(recent.at):commStatus().title;$('updateDescription').textContent=demo?'Simulação local para testes do painel.':ok?'Última mensagem recebida do sistema.':brokerReading?'Leitura guardada no EMQX.':recent?'Leitura anterior salva neste aparelho.':'Sem pacote válido recente; as condições reais são desconhecidas.';$('publicSource').textContent=demo?'Simulador':'EMQX / Gateway';$('publicComm').textContent=demo?(state.lora?'Simulada':'Falha simulada'):(ok?'Atualizada':recent?'Última leitura há '+readingAge(recent)+' s':commStatus().title);$('tThermal').textContent=!ok?'SEM DADOS':state.protecaoOk===null?'NÃO INFORMADO':state.protecaoOk?'NORMAL':'FALHA BOMBA';$('tFaultCause').textContent=!ok?'SEM DADOS':state.causaFalha||'NENHUMA';$('tContactor').textContent=ok?(state.contator?'FECHADO':'ABERTO'):'SEM DADOS';$('tPressure').textContent=ok?(state.pressostato?'COM ÁGUA':'SEM ÁGUA'):'SEM DADOS';$('tRssi').textContent=Number.isFinite(reading?.rssi)?reading.rssi.toFixed(0)+' dBm':'—';$('tSnr').textContent=ok&&!demo&&Number.isFinite(state.snr)?(state.snr>0?'+':'')+state.snr.toFixed(1)+' dB':'—';$('tSnrQuality').textContent=ok&&!demo&&Number.isFinite(state.snr)?(state.snr>=10?'Excelente':state.snr>=5?'Muito bom':state.snr>=0?'Bom':state.snr>=-5?'Aceitável':state.snr>=-10?'Fraco':'Próximo do limite SF9'):'Relação sinal/ruído';$('tTelemetry').textContent=demo?'SIMULAÇÃO':ok?'ONLINE':'OFFLINE';$('brokerStatus').textContent=state.mqtt?'Conectado':mqttAvailable()?'Reconectando':'Desconectado';$('packetStatus').textContent=demo?'Simulado':fmt(state.lastPacket);$('loraStatus').textContent=demo?(state.lora?'Simulado / OK':'Falha simulada'):(reading?'Pacote recebido':commStatus().title);$('footerMode').textContent=demo?'Dados simulados.':'Dados MQTT sujeitos à disponibilidade da conexão.';for(const id of ['togglePump','togglePressure','toggleLora','simulatePumpFault','simulateIncoherent','resetSim'])$(id).disabled=!demo;const sig=[demo,ok,state.contator,state.pressostato,state.protecaoOk].join(':');if(sig!==lastSignature){lastSignature=sig;chart()}const alarmSig=a.map(x=>x.title).join('|');if(alarmSig!==lastAlarm){if(a.length)log('Alerta: '+a.map(x=>x.title).join('; '),'ALERTA');else if(lastAlarm)log('Alertas normalizados','OK');lastAlarm=alarmSig}}
+if(recent){
+  status='Última leitura';
+  const age=readingAge(recent);
+  detail='Recebida há '+age+' s. '+(brokerReading?'Estado mostrado a partir do último pacote do receptor.':commStatus().detail+' Estado atual ainda sem confirmação.');
+  cls='state-warn';
+}else if(!ok){status=commStatus().title;detail=commStatus().detail+' Estado da bomba desconhecido.';cls='state-warn'}else if(state.protecaoOk===false){status='FALHA BOMBA';detail='Disjuntor ou relé térmico desarmado.';cls='state-bad'}else if(critical){status='VERIFICAR PROTEÇÃO';detail='Contator ligado com indicação de falta de água.';cls='state-bad'}else if(a.length){status='Sem água — bomba protegida';detail='Sem água na entrada. Bomba desligada por proteção.';cls='state-warn'}else if(state.contator){status='Bomba ligada';detail='Bomba ligada e pressão de entrada disponível.';cls='state-good'}else{status='Bomba desligada';detail='Bomba desligada no momento.';cls='state-info'}$('publicStatus').textContent=status;$('publicStatus').className='big '+cls;$('publicExplanation').textContent=detail;$('publicPump').textContent=ok?((state.protecaoOk===false)?'FALHA BOMBA':state.contator?'Ligada':'Desligada'):recent?(recent.protecaoOk===false?'FALHA BOMBA':recent.contator?'Ligada':'Desligada'):'Sem dados';$('publicPump').className='big '+(ok?((state.protecaoOk===false)?'state-bad':state.contator?'state-good':'state-info'):'state-warn');$('publicWater').textContent=ok?(state.pressostato?'COM ÁGUA':'SEM ÁGUA'):recent?(recent.pressostato?'COM ÁGUA':'SEM ÁGUA'):'Sem dados';$('publicWater').className='big '+(ok?(state.pressostato?'state-good':'state-bad'):'state-warn');$('stepPressure').textContent=ok?(state.pressostato?'Pressão indicada':'Sem água'):'Sem informação';updateFlow(ok,brokerReading);$('publicAlerts').innerHTML=a.length?a.map(x=>`<div class="alert ${x.kind}"><strong>${esc(x.title)}</strong><small>${esc(x.detail)}</small></div>`).join(''):'<div class="alert ok"><strong>✓ Nenhum alerta detectado</strong><small>Os sinais monitorados não indicam falha no momento. Isso não garante água nas residências.</small></div>';$('publicPump').classList.toggle('reading-saved',!!recent);$('publicWater').classList.toggle('reading-saved',!!recent);$('sourceLabel').textContent=demo?'Demonstração':ok?'Dados atualizados':brokerReading?'Último pacote do receptor':recent?'Última leitura salva':'Sem telemetria';$('sourceDot').className='dot '+(demo?'':ok?'green':'red');$('lastUpdate').textContent=demo?'Dados simulados':ok?fmt(state.lastPacket):recent?fmt(recent.at):commStatus().title;$('updateDescription').textContent=demo?'Simulação local para testes do painel.':ok?'Última mensagem recebida do sistema.':brokerReading?'Leitura guardada no EMQX.':recent?'Leitura anterior salva neste aparelho.':'Sem pacote válido recente; as condições reais são desconhecidas.';$('publicSource').textContent=demo?'Simulador':'EMQX / Gateway';$('publicComm').textContent=demo?(state.lora?'Simulada':'Falha simulada'):(ok?'Atualizada':brokerReading?'Último contato há '+readingAge(brokerReading)+' s':commStatus().title);$('tThermal').textContent=!ok?'SEM DADOS':state.protecaoOk===null?'NÃO INFORMADO':state.protecaoOk?'NORMAL':'FALHA BOMBA';$('tFaultCause').textContent=!ok?'SEM DADOS':state.causaFalha||'NENHUMA';$('tContactor').textContent=ok?(state.contator?'FECHADO':'ABERTO'):'SEM DADOS';$('tPressure').textContent=ok?(state.pressostato?'COM ÁGUA':'SEM ÁGUA'):'SEM DADOS';$('tRssi').textContent=ok&&Number.isFinite(state.rssi)?state.rssi.toFixed(0)+' dBm':'—';$('tSnr').textContent=ok&&!demo&&Number.isFinite(state.snr)?(state.snr>0?'+':'')+state.snr.toFixed(1)+' dB':'—';$('tSnrQuality').textContent=ok&&!demo&&Number.isFinite(state.snr)?(state.snr>=10?'Excelente':state.snr>=5?'Muito bom':state.snr>=0?'Bom':state.snr>=-5?'Aceitável':state.snr>=-10?'Fraco':'Próximo do limite SF9'):'Relação sinal/ruído';$('tTelemetry').textContent=demo?'SIMULAÇÃO':ok?'ONLINE':'OFFLINE';$('brokerStatus').textContent=state.mqtt?'Conectado':mqttAvailable()?'Reconectando':'Desconectado';$('packetStatus').textContent=demo?'Simulado':fmt(state.lastPacket);$('loraStatus').textContent=demo?(state.lora?'Simulado / OK':'Falha simulada'):(ok?'Pacote recebido':brokerReading?'Pacote recente no EMQX':commStatus().title);$('footerMode').textContent=demo?'Dados simulados.':'Dados MQTT sujeitos à disponibilidade da conexão.';for(const id of ['togglePump','togglePressure','toggleLora','simulatePumpFault','simulateIncoherent','resetSim'])$(id).disabled=!demo;const sig=[demo,ok,state.contator,state.pressostato,state.protecaoOk].join(':');if(sig!==lastSignature){lastSignature=sig;chart()}const alarmSig=a.map(x=>x.title).join('|');if(alarmSig!==lastAlarm){if(a.length)log('Alerta: '+a.map(x=>x.title).join('; '),'ALERTA');else if(lastAlarm)log('Alertas normalizados','OK');lastAlarm=alarmSig}}
 function chart(){const c=$('chart');if(!c||$('technical').classList.contains('hidden'))return;const w=Math.max(250,c.clientWidth),h=220,dpr=Math.min(2,devicePixelRatio||1);c.width=w*dpr;c.height=h*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);const left=38,right=w-12,top=20,bottom=h-30;ctx.font='11px system-ui';ctx.fillStyle='#a3b8c9';ctx.strokeStyle='#2a455a';ctx.lineWidth=1;for(let i=0;i<3;i++){const y=top+i*(bottom-top)/2;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText(String(1-i/2),5,y+4)}ctx.fillText('−60 min',left,bottom+20);ctx.fillText('agora',right-30,bottom+20);const pts=state.history.filter(p=>p.time>=Date.now()-3600000),start=Date.now()-3600000;for(const [key,color] of [['contator','#57d7ed'],['pressostato','#ffc66b']]){if(!pts.length)continue;ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();let prevY=bottom-pts[0][key]*(bottom-top);ctx.moveTo(left+(pts[0].time-start)/3600000*(right-left),prevY);for(let i=1;i<pts.length;i++){const x=left+(pts[i].time-start)/3600000*(right-left),y=bottom-pts[i][key]*(bottom-top);ctx.lineTo(x,prevY);ctx.lineTo(x,y);prevY=y}ctx.lineTo(right,prevY);ctx.stroke()}}
 function simChange(data,message){if(state.mode!=='simulation')return;if(data.pressostato===false){data.contator=false;message='Pressostato sem água: bomba desligada automaticamente por proteção (simulação)'}if(data.contator===true&&!state.pressostato){log('Partida bloqueada: pressostato sem água','PROTEÇÃO');render();return}Object.assign(state,data);log(message,'TESTE');history();render()}
 function simulation(){if(state.client){state.client.end(true);state.client=null}Object.assign(state,{mode:'simulation',contator:false,pressostato:true,protecaoOk:true,causaFalha:'NENHUMA',lora:true,rssi:-82,mqtt:false,lastPacket:0});state.history=[];log('Simulação iniciada','TESTE');history();render()}
@@ -748,10 +682,7 @@ function telemetry(d,retained=false){
  // A mensagem retida só preenche a leitura anterior. Não renova a sessão ao vivo.
  if(retained){cacheBrokerReading(d,c,p,allowed);render();return}
  state.gatewayOnline=true;state.gatewaySeenAt=Date.now();
- if(allowed.includes(d.online)&&!asBool(d.online)){
-   clearLastReading();state.deviceOnline=false;state.rssi=null;state.protecaoOk=null;
-   render();return;
- }
+ if(d.online===false||d.online===0||d.online==='false'){clearLastReading();if(!state.telemetryLostAt)state.telemetryLostAt=Date.now();if(Date.now()-state.telemetryLostAt>=10000){state.deviceOnline=false;state.rssi=null;state.protecaoOk=null;}render();return}
  if(!allowed.includes(c)||!allowed.includes(p))throw Error('Contator ou pressostato ausente/inválido');
  // Retained MQTT antigo não pode ser confundido com leitura atual.
  // sent_at é a hora UTC do gateway (NTP); tolerância 5s para relógios.
@@ -772,6 +703,7 @@ function telemetry(d,retained=false){
  if(hasSeq)state.lastSeq=seq;
  if(hasUptime)state.lastGatewayUptime=up;
  if(changed)state.lastPacket=Date.now();
+ state.telemetryLostAt=0;
  const prevC=state.contator,prevP=state.pressostato,prevT=state.protecaoOk;
  state.deviceOnline=true;state.contator=asBool(c);state.pressostato=asBool(p);
  // Compatibilidade com a telemetria do receptor: falha eletrica independente do pressostato.
@@ -839,7 +771,7 @@ function cacheLiveReading(d){
   const packetAt=Number.isFinite(sent)&&sent>1700000000?Math.min(now,sent*1000):now;
   const at=Math.min(state.lastPacket,packetAt)-(Number.isFinite(deviceAge)&&deviceAge>0?deviceAge:0);
   if(!Number.isFinite(at)||at<=0||now-at>=LAST_READING_TTL)return;
-  lastReading={at,contator:state.contator,pressostato:state.pressostato,protecaoOk:state.protecaoOk,rssi:state.rssi};
+  lastReading={at,contator:state.contator,pressostato:state.pressostato,protecaoOk:state.protecaoOk};
   if($('rememberMqtt').checked){
     try{localStorage.setItem(lastReadingKey,JSON.stringify(lastReading));}catch(e){}
   }
@@ -852,14 +784,8 @@ function cacheBrokerReading(d,c,p,allowed){
   const sentMs=sent*1000;
   const publicationAge=now-sentMs;
   if(publicationAge < -5000 || publicationAge >= 15000)return;
-  if(!allowed.includes(d.online))return;
-  if(!asBool(d.online)){
-    if(!state.gatewaySeenAt&&(!lastReading||lastReading.at<=sentMs)){
-      clearLastReading();
-      state.gatewayOnline=true;
-      state.gatewaySeenAt=Math.min(now,sentMs);
-      state.deviceOnline=false;
-    }
+  if(!allowed.includes(d.online)||!asBool(d.online)){
+    if(lastReading&&lastReading.at<=sentMs)clearLastReading();
     return;
   }
   if(!allowed.includes(c)||!allowed.includes(p)||
@@ -882,10 +808,6 @@ function getRecentReading(now=Date.now()){
   if(state.mode!=='mqtt'||!lastReading||state.gatewayOnline===false)return null;
   const age=now-lastReading.at;
   return age>=0&&age<LAST_READING_TTL?lastReading:null;
-}
-function getStartupReading(){
-  if(!state.mqtt||state.gatewaySeenAt||gatewayOffline())return null;
-  return getRecentReading();
 }
 primeLastReading();
 window.addEventListener('storage',e=>{
@@ -922,6 +844,7 @@ function importPairingFromQr(){
     saveMqttSettings();
     window.history.replaceState(null,'',location.pathname+location.search);
     message('Configuração recebida do receptor por QR Code. Conectando ao EMQX...');
+    window.dispatchEvent(new Event('bomba-pareamento-importado'));
     return true;
   }catch(e){message('Não foi possível importar o QR Code: '+e.message);return false;}
 }
@@ -987,6 +910,15 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
   });
 }
 </script>
+<dialog id="instalarPainelBomba" aria-labelledby="instalarBombaTitulo">
+  <h2 id="instalarBombaTitulo">Instalar app da bomba</h2>
+  <p>Adicione o painel à tela inicial para abrir com um toque.</p>
+  <p id="instalarBombaAjuda" hidden></p>
+  <form method="dialog">
+    <button class="btn" type="submit">Agora não</button>
+    <button class="btn primary" type="button" id="instalarBombaBtn" hidden>Instalar app</button>
+  </form>
+</dialog>
 <div id="qrScanOverlay" hidden style="position:fixed;inset:0;z-index:11000;background:#06121def;display:flex;align-items:center;justify-content:center;padding:16px"><section style="background:#10283b;border:1px solid #3d6d84;border-radius:16px;padding:20px;width:min(100%,480px);color:#fff"><h2 style="margin:0 0 8px">Ler QR Code do receptor</h2><p style="font-size:13px;color:#b6cddd">O navegador precisa de permissão de câmera e conexão HTTPS. O QR atualizado abre diretamente o painel HTTPS. É necessária conexão com a internet.</p><video id="qrScanVideo" autoplay playsinline muted style="width:100%;max-height:270px;background:#000;border-radius:10px"></video><p id="qrScanMsg" style="font-size:13px;color:#b6cddd"></p><button type="button" id="qrScanClose" style="padding:11px;margin-top:9px">Fechar</button></section></div>
 <style>#qrScanOverlay[hidden]{display:none!important}</style>
 <script>
@@ -1082,7 +1014,7 @@ document.getElementById('qrScanClose').onclick=stop;overlay.addEventListener('cl
 #localNotifyCard p{font-size:12px;color:#b3c9d9;margin:0}
 #localNotifyStatus{font-size:12px;color:#a3b8c9;margin-top:9px}
 </style>
-<script src="./push-client.js?v=2" defer></script>
+<script src="./push-client.js" defer></script>
 
 <script>
 /* Altera somente o aspecto visual das casas, sem interferir na telemetria. */
@@ -1260,31 +1192,4 @@ function signalRead(){try{const a=JSON.parse(localStorage.getItem(signalKey())||
 function recordSignal(r,s){try{const a=signalRead(),h=Math.floor(Date.now()/3600000);let b=a.find(x=>x[0]===h);if(!b){b=[h,0,0,0];a.push(b);}b[1]+=r;b[2]+=s;b[3]++;localStorage.setItem(signalKey(),JSON.stringify(a));}catch(e){state.signalStorageError=true;}}
 function drawSignal(){const host=$('signalGraphs');if(!host)return;const period=Math.min(30,Number($('statsPeriod').value)||1),now=Date.now(),day=86400000,offset=10800000,start=Math.floor((now-offset)/day)*day+offset-(period-1)*day;const a=signalRead().filter(x=>x[0]*3600000>=start&&x[0]*3600000<=now);const buckets=period===1?24:period,step=period===1?3600000:day;const bins=Array.from({length:buckets},()=>[0,0,0]);for(const x of a){const i=Math.floor((x[0]*3600000-start)/step);if(i>=0&&i<buckets){bins[i][0]+=x[1];bins[i][1]+=x[2];bins[i][2]+=x[3];}}host.replaceChildren();const ns='http://www.w3.org/2000/svg';for(const [idx,title,unit,color,lo,hi] of [[0,'Força do sinal · RSSI','dBm','#1683c5',-150,0],[1,'Sinal sobre ruído · SNR','dB','#22a06b',-20,20]]){const card=document.createElement('div');card.className='statsChartCard';const h=document.createElement('h3');h.textContent=title;card.append(h);const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 340 190');svg.setAttribute('role','img');svg.setAttribute('aria-label',title);svg.style.width='100%';const el=(tag,attrs,txt)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt!==undefined)n.textContent=txt;svg.append(n);return n;};const vals=bins.map(b=>b[2]?b[idx]/b[2]:null),min=Math.min(lo,...vals.filter(v=>v!==null)),max=Math.max(hi,...vals.filter(v=>v!==null));const X=i=>44+i*284/Math.max(1,buckets-1),Y=v=>150-(v-min)/(max-min)*130;for(let j=0;j<=4;j++){const v=min+(max-min)*j/4,y=Y(v);el('line',{x1:44,y1:y,x2:328,y2:y,stroke:'currentColor',opacity:.18});el('text',{x:40,y:y+3,'text-anchor':'end',fill:'currentColor','font-size':10},Math.round(v));}let prev=null;vals.forEach((v,i)=>{if(v===null){prev=null;return;}if(prev!==null)el('line',{x1:X(prev),y1:Y(vals[prev]),x2:X(i),y2:Y(v),stroke:color,'stroke-width':2});const c=el('circle',{cx:X(i),cy:Y(v),r:3,fill:color});const tip=document.createElementNS(ns,'title');tip.textContent=v.toFixed(1)+' '+unit+' · '+bins[i][2]+' pacotes';c.append(tip);prev=i;});for(let i=0;i<buckets;i++){if(i!==0&&i!==buckets-1&&i%Math.ceil(buckets/5)!==0)continue;const label=period===1?String(i).padStart(2,'0')+'h':new Date(start+i*step).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit'});el('text',{x:X(i),y:170,'text-anchor':'middle',fill:'currentColor','font-size':9},label);}if(!vals.some(v=>v!==null))el('text',{x:186,y:85,'text-anchor':'middle',fill:'currentColor','font-size':12},'Aguardando pacotes LoRa');card.append(svg);const note=document.createElement('p');note.textContent='Média '+(period===1?'por hora':'por dia')+' · '+unit+' · '+bins.reduce((n,b)=>n+b[2],0)+' pacotes';card.append(note);host.append(card);} $('signalNote').textContent=state.signalStorageError?'Armazenamento local indisponível.':'Histórico deste navegador (até 30 dias). Somente pacotes novos recebidos; lacunas indicam ausência de amostras.';}
 const signalSection=document.createElement('section');signalSection.innerHTML='<h3 class="statsSectionTitle">Qualidade do sinal LoRa</h3><p class="statsSectionNote">RSSI mede a força do sinal: quanto mais perto de zero, mais forte. SNR indica quanto o sinal se destaca do ruído: quanto maior, melhor.</p><p id="signalNote" class="statsSectionNote"></p><div id="signalGraphs" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px"></div>'; $('statsDayDetails').after(signalSection);$('statsPeriod').addEventListener('change',drawSignal);$('tabStats').addEventListener('click',drawSignal);drawSignal();setInterval(()=>{if($('statsModal').open)drawSignal();},5000);
-</script><dialog id="modalAvisosBomba" aria-labelledby="tituloAvisosBomba">
-  <div class="avisos-bomba-cabecalho">
-    <h2 id="tituloAvisosBomba">Notificações da bomba</h2>
-    <button type="button" id="fecharAvisosBomba" aria-label="Fechar notificações" autofocus>×</button>
-  </div>
-  <div class="avisos-bomba-conteudo">
-    <p id="avisosBombaIndisponiveis" role="status">Não foi possível carregar as configurações de aviso.</p>
-  </div>
-</dialog>
-<script>
-  (() => {
-    const modal = document.getElementById('modalAvisosBomba');
-    const conteudo = modal.querySelector('.avisos-bomba-conteudo');
-    const indisponivel = document.getElementById('avisosBombaIndisponiveis');
-    function moverControleDeAvisos() {
-      const controle = document.getElementById('localNotifyCard');
-      if (controle && controle.parentElement !== conteudo) conteudo.append(controle);
-      indisponivel.hidden = Boolean(controle);
-    }
-    document.addEventListener('DOMContentLoaded', moverControleDeAvisos, { once: true });
-    document.getElementById('tabAvisosBomba').addEventListener('click', () => {
-      moverControleDeAvisos();
-      modal.showModal();
-    });
-    document.getElementById('fecharAvisosBomba').addEventListener('click', () => modal.close());
-  })();
-</script>
-</body></html>
+</script></body></html>
