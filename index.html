@@ -419,6 +419,106 @@ main.wrap{padding-bottom:max(20px,env(safe-area-inset-bottom))}
   }
 }
 </style>
+<style id="estilo-painel-agua">
+  body { background:#edf4f7; color:#122d3c; }
+  body > header {
+    position:relative; border:0; background:#12394d; color:#fff;
+    border-radius:20px; margin:12px auto 0; width:min(calc(100% - 24px),1236px);
+    box-shadow:0 5px 20px #173c5020;
+  }
+  body > header .wrap { padding-inline:clamp(12px,2vw,22px); }
+  body > header .head { padding-block:12px 8px; min-height:0; }
+  body > header .brand strong { color:#fff; }
+  body > header .brand small { color:#c6dde6; }
+  body > header .brand-icon { background:#ffffff17; color:#b5efff; }
+  body > header .topright .header-metric {
+    background:#ffffff13; border-color:#ffffff32; border-radius:9px; color:#fff;
+  }
+  body > header .metric-label, body > header .metric-value, body > header .source-compact { color:#e2eff4; }
+  body > header .source-compact { background:#ffffff13; border-color:#ffffff32; }
+  body > header .nav { gap:6px; padding-bottom:10px; }
+  body > header .nav .tab {
+    min-height:38px; border:1px solid #ffffff36; border-radius:10px;
+    background:#ffffff16; color:#fff; font-weight:700;
+  }
+  body > header .nav .tab:hover { background:#ffffff2b; }
+  body > header .nav .tab[aria-selected="true"] { border-color:#addef0; background:#dff3fb; color:#12394d; }
+  body > header #accessRoleLabel { color:#e2eff4; }
+  #residents, body #statsModal {
+    --panel:#fff; --panel2:#eff6f9; --line:#dce8ee; --text:#122d3c;
+    --muted:#496573; --cyan:#08698c; --green:#18714f; --yellow:#91500e; --red:#b5233b;
+    color:var(--text); color-scheme:light;
+  }
+  #residents .card {
+    background:#fff; border:1px solid #dce8ee; border-radius:20px;
+    box-shadow:0 5px 20px #173c5010;
+  }
+  #residents .flow-first { margin-top:14px; }
+  #residents #flowCard { padding:clamp(9px,1.65vw,18px); }
+  #residents #flowCard .flow-scroll {
+    background:#102638; border:1px solid #2d556b; border-radius:14px; overflow:hidden;
+  }
+  #residents #flowTag {
+    color:#12394d; background:#edf5f8; border:1px solid #d6e7ee;
+    border-radius:10px; padding:6px 11px; letter-spacing:.015em;
+  }
+  #residents #flowCard.flowing #flowTag { color:#17644a; background:#e8f7ef; border-color:#c2e8d3; }
+  #residents #flowCard.alertflow #flowTag { color:#814509; background:#fff2de; border-color:#f3d6ab; }
+  #residents #flowCard.pumpfault #flowTag { color:#912038; background:#ffebee; border-color:#efbbc6; }
+  #residents #flowCard .flow-bottom, #residents #flowCard .flow-bottom strong { color:#203e4e; }
+  #residents #flowCard .flow-disclaimer, #residents #flowCard .status-light-legend { color:#496573; }
+  #residents>.overview { gap:12px; margin-top:14px; }
+  #residents .overview .kicker { color:#496573; letter-spacing:.055em; }
+  #residents .overview .mainstatus { background:#e8f5fa; border-inline-start:4px solid #1183a7; }
+  #residents .overview .mainstatus:after { content:none; }
+  #residents .columns h2 { color:#12394d; }
+  #residents .alert { background:#eef6fa; border-color:#d5e7ef; }
+  #residents .alert.ok { color:#19664a; background:#eaf7ef; border-color:#c4e8d4; }
+  #residents .alert.warning { color:#854909; background:#fff4e4; border-color:#efd7b2; }
+  #residents .alert.danger { color:#94233d; background:#ffedef; border-color:#f1c1ca; }
+  #technical .card, #technical .hero { color:#edf7ff; }
+  #technical .hero h1 { color:#12394d; }
+  #technical .hero p, #technical .hero .eyebrow { color:#496573; }
+  body #statsModal {
+    background:#fff; border-color:#dce8ee; border-radius:20px;
+    box-shadow:0 18px 70px #102a4260;
+  }
+  body #statsModal::backdrop { background:#102c42a8; }
+  body #statsModal .statsModalHeader {
+    padding:14px clamp(12px,2.5vw,22px); background:#12394d;
+    border-color:#12394d; color:#fff;
+  }
+  body #statsModal .statsModalHeader button {
+    border:1px solid #ffffff47; border-radius:10px; background:#ffffff18; color:#fff;
+  }
+  body #statsModal .statsToolbar, body #statsModal .statsChartCard,
+  body #statsModal .statsMetrics .statsMetric, body #statsModal .statsDayDetails {
+    background:#f1f7fa; border:1px solid #dce8ee; color:#17384a; border-radius:12px;
+  }
+  body #statsModal #statsSummary .statsMetric:first-child {
+    background:#e8f5fa; border-color:#bedee9;
+  }
+  body #statsModal .statsSectionTitle { color:#12394d; }
+  body #statsModal select, body #statsModal input, body #statsModal #statsExport {
+    color:#163f54; background:#fff; border:1px solid #bcd2df; border-radius:9px;
+  }
+  body #statsModal #statsExport { padding-inline:12px; }
+  body #statsModal #statsAlarm:not(:empty) { background:#fff3df; color:#86480d; }
+  body #statsModal .statsRing div { background:#fff; color:#12394d; }
+  footer.foot { color:#496573; border-color:#dce8ee; }
+  #residents :focus-visible, body #statsModal :focus-visible {
+    outline:3px solid #0098c0; outline-offset:3px;
+  }
+  @media(max-width:600px) {
+    body > header { width:calc(100% - 16px); margin-top:8px; border-radius:16px; }
+    body > header .head { padding-top:9px; }
+    body > header .nav { flex-wrap:wrap; }
+    body > header .nav .tab { padding-inline:8px; }
+    #residents .card { border-radius:15px; }
+    #residents .flow-first { margin-top:9px; }
+    body #statsModal { border-radius:15px; }
+  }
+</style>
 </head>
 <body>
 <header><div class="wrap"><div class="head"><div class="brand"><div class="brand-icon" aria-hidden="true">💧</div><div><strong>Água do Bairro</strong><small>Monitoramento comunitário</small></div></div><div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><span id="accessRoleLabel" style="font-size:12px;color:#9ccfff;margin-right:12px">Visualização</span><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button></nav></div></header>
