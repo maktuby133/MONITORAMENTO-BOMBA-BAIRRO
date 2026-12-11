@@ -12,13 +12,13 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "./nexora-bomba-192.png",
+      "src": "./nexora-bomba-v2-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./nexora-bomba-512.png",
+      "src": "./nexora-bomba-v2-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

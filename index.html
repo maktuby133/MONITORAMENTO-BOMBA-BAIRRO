@@ -219,7 +219,7 @@ html,body{max-width:100%;overflow-x:clip} .wrap,.grid,.card,.flowcard,.header-me
 #residents .overview .big{font-size:clamp(23px,3vw,36px)}
 @media(max-width:600px){#residents #flowTag{font-size:16px}#residents .flow-bottom{font-size:15px}#publicAlerts .alert small{font-size:13px}}
 </style>
-<link rel="manifest" href="./manifest.webmanifest">
+<link rel="manifest" href="./manifest.webmanifest?v=2">
 <script>
 (() => {
   let promptDeInstalacao;
@@ -291,8 +291,8 @@ html,body{max-width:100%;overflow-x:clip} .wrap,.grid,.card,.flowcard,.header-me
 #instalarPainelBomba form{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 #instalarBombaCabecalho[hidden]{display:none!important}
 </style>
-<link rel="icon" type="image/png" sizes="192x192" href="./nexora-bomba-192.png">
-<link rel="apple-touch-icon" href="./nexora-bomba-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./nexora-bomba-v2-192.png">
+<link rel="apple-touch-icon" href="./nexora-bomba-v2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Água do Bairro">
@@ -526,7 +526,7 @@ header .nav .tab{min-height:32px;padding:4px 9px}
 </style>
 </head>
 <body>
-<div id="nexoraAbertura" aria-hidden="true"><img src="./nexora-bomba-512.png" width="512" height="512" alt="" fetchpriority="high"></div>
+<div id="nexoraAbertura" aria-hidden="true"><img src="./nexora-bomba-v2-512.png" width="512" height="512" alt="" fetchpriority="high"></div>
 <script>
 (() => {
   const abertura = document.getElementById('nexoraAbertura');
@@ -540,7 +540,7 @@ header .nav .tab{min-height:32px;padding:4px 9px}
 })();
 </script>
 
-<header><div class="wrap"><div class="head"><div class="brand"><div class="brand-icon" aria-hidden="true"><img src="./nexora-bomba-192.png" width="192" height="192" alt=""></div><div class="marca-texto"><strong>Nexora Telemetry</strong><small>Monitoramento da bomba</small></div><span id="accessRoleLabel">Visualização</span></div><div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button><button class="tab" id="instalarBombaCabecalho" type="button" aria-controls="instalarPainelBomba" hidden>Instalar app</button></nav></div></header>
+<header><div class="wrap"><div class="head"><div class="brand"><div class="brand-icon" aria-hidden="true"><img src="./nexora-bomba-v2-192.png" width="192" height="192" alt=""></div><div class="marca-texto"><strong>Nexora Telemetry</strong><small>Monitoramento da bomba</small></div><span id="accessRoleLabel">Visualização</span></div><div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button><button class="tab" id="instalarBombaCabecalho" type="button" aria-controls="instalarPainelBomba" hidden>Instalar app</button></nav></div></header>
 <main class="wrap">
 <section id="residents">
 <section class="section flow-first"><div class="card flowcard" id="flowCard"><div class="flow-top"><span class="flow-tag" id="flowTag">● SEM TELEMETRIA</span></div>

@@ -1,4 +1,4 @@
-/* Web Push do Água do Bairro. Carrega o cache de instalação já usado pelo painel. */
+/* Web Push do Água do Bairro. Usa o cache atualizado do painel. */
 self.addEventListener('push', event => {
   let data;
   try { data = event.data?.json(); } catch { return; }
@@ -7,8 +7,8 @@ self.addEventListener('push', event => {
   event.waitUntil(self.registration.showNotification('Água do Bairro — ' + data.title, {
     body: data.body,
     tag: 'agua-bairro-push-' + tag,
-    icon: new URL('./icon-192.png', self.registration.scope).href,
-    badge: new URL('./icon-192.png', self.registration.scope).href
+    icon: new URL('./nexora-bomba-v2-192.png', self.registration.scope).href,
+    badge: new URL('./nexora-bomba-v2-192.png', self.registration.scope).href
   }));
 });
 self.addEventListener('notificationclick', event => {
