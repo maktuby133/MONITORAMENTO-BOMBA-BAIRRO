@@ -3,7 +3,6 @@
   // Preencha com o endereço HTTPS onde o serviço de avisos foi publicado.
   const PUSH_API_URL = 'https://agua-bairro-avisos.sedatela.workers.dev';
   const keyLocal = 'aguaBairro_webpush_v1';
-  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const card = document.createElement('div');
   card.id = 'localNotifyCard';
   card.innerHTML = '<div class="notify-line"><div><h3>🔔 Avisos da bomba</h3>' +
@@ -39,12 +38,12 @@
     return result;
   }
   async function prepare() {
-    if (!installed) {
-      status.textContent = 'Abra o Água do Bairro pelo ícone instalado no celular para ativar avisos.';
+    if (!isSecureContext || location.protocol === 'file:') {
+      status.textContent = 'Abra a página publicada em HTTPS para ativar os avisos.';
       return;
     }
-    if (!isSecureContext || !('PushManager' in window) || !('serviceWorker' in navigator) || !('Notification' in window)) {
-      status.textContent = 'As notificações Push não estão disponíveis neste aparelho.';
+    if (!('PushManager' in window) || !('serviceWorker' in navigator) || !('Notification' in window)) {
+      status.textContent = 'O modo atual do navegador não oferece Web Push. No iPhone ou iPad, abra o painel pela tela de início.';
       return;
     }
     if (Notification.permission === 'denied') {
