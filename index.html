@@ -524,6 +524,33 @@ header .nav .tab{min-height:32px;padding:4px 9px}
  header .nav .tab{padding:4px 6px}
 }
 </style>
+<style>
+header { background:#12394d; }
+header .head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,auto) auto; align-items:center; }
+header .brand { grid-column:1; grid-row:1; }
+header .topright { grid-column:2; grid-row:1; }
+header .bomba-cabecalho-acoes { grid-column:3; grid-row:1; display:flex; align-items:center; gap:5px; }
+header .bomba-cabecalho-acoes button {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:36px;padding:4px 9px;color:#fff;background:#ffffff16;
+  border:1px solid #ffffff36;border-radius:9px;font:inherit;font-size:.76rem;
+  font-weight:650;cursor:pointer;white-space:nowrap;
+}
+header .bomba-cabecalho-acoes button:hover { background:#ffffff2b; }
+header .bomba-cabecalho-acoes button[hidden] { display:none!important; }
+header .head-action-icon { font-size:1.08rem;line-height:1; }
+@media(max-width:1050px) {
+  header .head { grid-template-columns:minmax(0,1fr) auto; }
+  header .bomba-cabecalho-acoes { grid-column:2; }
+  header .topright { grid-column:1/-1;grid-row:2; }
+}
+@media(max-width:600px) {
+  header .bomba-cabecalho-acoes { gap:4px; }
+  header .bomba-cabecalho-acoes button { width:38px;min-height:38px;padding:0; }
+  header .head-action-text { display:none; }
+  header .marca-texto { overflow-wrap:anywhere; }
+}
+</style>
 </head>
 <body>
 <div id="nexoraAbertura" aria-hidden="true"><img src="./nexora-bomba-v2-512.png" width="512" height="512" alt="" fetchpriority="high"></div>
@@ -540,7 +567,12 @@ header .nav .tab{min-height:32px;padding:4px 9px}
 })();
 </script>
 
-<header><div class="wrap"><div class="head"><div class="brand"><div class="brand-icon" aria-hidden="true"><img src="./nexora-bomba-v2-192.png" width="192" height="192" alt=""></div><div class="marca-texto"><strong>Nexora Telemetry</strong><small>Monitoramento da bomba</small></div><span id="accessRoleLabel">Visualização</span></div><div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button><button class="tab" id="instalarBombaCabecalho" type="button" aria-controls="instalarPainelBomba" hidden>Instalar app</button></nav></div></header>
+<header><div class="wrap"><div class="head"><div class="brand"><div class="brand-icon" aria-hidden="true"><img src="./nexora-bomba-v2-192.png" width="192" height="192" alt=""></div><div class="marca-texto"><strong>Nexora Telemetry</strong><small>Monitoramento da bomba</small></div><span id="accessRoleLabel">Visualização</span></div>
+<div class="bomba-cabecalho-acoes">
+  <button type="button" id="shareQrBtn" aria-label="Compartilhar" title="Compartilhar" aria-haspopup="dialog" aria-controls="shareQrOverlay" hidden><span class="head-action-icon" aria-hidden="true">↗</span><span class="head-action-text">Compartilhar</span></button>
+  <button type="button" id="instalarBombaCabecalho" aria-label="Instalar app" title="Instalar app" aria-controls="instalarPainelBomba" hidden><span class="head-action-icon" aria-hidden="true">↓</span><span class="head-action-text">Instalar app</span></button>
+</div>
+<div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button></nav></div></header>
 <main class="wrap">
 <section id="residents">
 <section class="section flow-first"><div class="card flowcard" id="flowCard"><div class="flow-top"><span class="flow-tag" id="flowTag">● SEM TELEMETRIA</span></div>
@@ -604,7 +636,7 @@ header .nav .tab{min-height:32px;padding:4px 9px}
 <p id="qrConnectionHelp" class="help" style="margin:0">Use a câmera para ler o QR Code do receptor ESP32.</p>
 </div>
 <div style="display:none" aria-hidden="true"><div class="formgrid" style="margin:19px 0"><div class="field span2"><label for="broker">Servidor EMQX (Host)</label><input id="broker" value="z38061c8.ala.eu-central-1.emqxsl.com" placeholder="seu-servidor.emqxsl.com" autocomplete="off"></div><div class="field"><label for="wssPort">Porta WebSocket seguro (WSS)</label><input id="wssPort" type="number" min="1" max="65535" value="8084" placeholder="8084"></div><div class="field"><label for="wssPath">Caminho WebSocket</label><input id="wssPath" value="/mqtt" autocomplete="off"></div><div class="field"><label for="username">Usuário MQTT</label><input id="username" value="PainelBomba" autocomplete="off"></div><div class="field"><label for="password">Senha MQTT (salva neste navegador se autorizado)</label><input id="password" type="password" autocomplete="off"></div><div class="field"><label for="topic">Tópico de telemetria</label><input id="topic" value="estacao/bomba01/telemetria"></div><div class="field"><label for="timeout">Tempo máximo sem pacote (segundos)</label><input id="timeout" type="number" min="5" max="3600" value="30"></div></div><div style="margin:4px 0 14px"><label style="display:flex;align-items:center;gap:9px;cursor:pointer"><input id="rememberMqtt" type="checkbox" style="width:18px;height:18px" checked> Manter conexão automática após atualizar ou reabrir o aplicativo</label><p class="help">Quando ativado, os dados de conexão, inclusive a senha MQTT, ficam salvos neste navegador. Em aparelhos compartilhados, desmarque esta opção. Não é uma proteção contra quem tem acesso ao navegador.</p></div></div>
-<div class="buttons"><button class="btn primary" type="button" id="scanQrBtn">📷 Leitor interno (opcional)</button><button class="btn" type="button" id="shareQrBtn" hidden>🔗 Gerar QR Code para outra pessoa</button><button class="btn" type="button" id="disconnectBtn">Desconectar e esquecer pareamento</button></div>
+<div class="buttons"><button class="btn primary" type="button" id="scanQrBtn">📷 Leitor interno (opcional)</button><button class="btn" type="button" id="disconnectBtn">Desconectar e esquecer pareamento</button></div>
 <button id="connectBtn" type="button" hidden style="display:none">Conectar</button>
 <div id="mqttConnectFeedback" role="status" aria-live="polite" style="display:none;margin-top:12px;padding:14px 16px;border:1px solid #d39a48;border-radius:12px;background:#382b1b;color:#ffe1a4;font-weight:700;line-height:1.5"></div>
 <p class="help">O celular deve conseguir acessar o receptor na rede local durante o pareamento. Depois da leitura, a conexão ao EMQX usa internet e WebSocket seguro (WSS). Utilize uma conta MQTT somente leitura para o painel.</p></section></section>
