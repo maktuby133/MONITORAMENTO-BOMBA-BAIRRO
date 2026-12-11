@@ -99,7 +99,16 @@
         }
         enabled = false;
       } else {
-        // A assinatura é iniciada diretamente pelo toque do morador.
+        // O pedido nativo é iniciado diretamente pelo toque do morador.
+        const permissao = Notification.permission === 'default' &&
+            typeof Notification.requestPermission === 'function'
+          ? await Notification.requestPermission()
+          : Notification.permission;
+        if (permissao !== 'granted') {
+          throw new Error(permissao === 'denied'
+            ? 'Permissão bloqueada. Libere as notificações nos ajustes do aparelho.'
+            : 'Permita as notificações na janela do navegador para continuar.');
+        }
         const sub = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appKey });
         await api('/subscribe', sub.toJSON());
         enabled = true;
