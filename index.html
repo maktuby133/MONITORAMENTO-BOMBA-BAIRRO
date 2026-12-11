@@ -536,9 +536,21 @@ main.wrap{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 body > header .brand { gap:12px; }
 body > header .brand small { display:block; }
 </style>
+<style id="notificacoes-topo-bomba">
+  #modalAvisosBomba { color-scheme:light; width:min(440px,calc(100% - 24px)); max-height:calc(100dvh - 24px); border:1px solid #dce8ee; border-radius:18px; padding:0; color:#17384a; background:#fff; box-shadow:0 18px 70px #102a4260; }
+  #modalAvisosBomba::backdrop { background:#102c42a8; }
+  .avisos-bomba-cabecalho { display:flex; gap:10px; align-items:center; justify-content:space-between; padding:12px 16px; background:#12394d; color:#fff; }
+  .avisos-bomba-cabecalho h2 { margin:0; font-size:1.05rem; }
+  #fecharAvisosBomba { width:36px; height:36px; border:1px solid #ffffff47; border-radius:9px; background:#ffffff18; color:#fff; font-size:1.35rem; }
+  .avisos-bomba-conteudo { padding:14px; }
+  #modalAvisosBomba #localNotifyCard { margin:0; background:#f1f7fa; border:1px solid #dce8ee; }
+  #modalAvisosBomba #localNotifyCard p, #modalAvisosBomba #localNotifyStatus { color:#496573; }
+  #modalAvisosBomba #localNotifyCard h3 { display:none; }
+  #modalAvisosBomba #localNotifyButton { background:#086d89; color:#fff; border-color:#086d89; }
+</style>
 </head>
 <body>
-<header><div class="wrap"><div class="head"><div class="brand"><img class="logo-nexora" src="https://ik.imagekit.io/jc61mftbsg/logo-nexora.png" width="1774" height="887" alt="Nexora Telemetry" decoding="async"><div><strong>Água do Bairro</strong><small>Monitoramento da bomba</small></div></div><div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><span id="accessRoleLabel" style="font-size:12px;color:#9ccfff;margin-right:12px">Visualização</span><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button></nav></div></header>
+<header><div class="wrap"><div class="head"><div class="brand"><img class="logo-nexora" src="https://ik.imagekit.io/jc61mftbsg/logo-nexora.png" width="1774" height="887" alt="Nexora Telemetry" decoding="async"><div><strong>Água do Bairro</strong><small>Monitoramento da bomba</small></div></div><div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><span id="accessRoleLabel" style="font-size:12px;color:#9ccfff;margin-right:12px">Visualização</span><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabAvisosBomba" type="button" aria-haspopup="dialog" aria-controls="modalAvisosBomba">Notificações</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button></nav></div></header>
 <main class="wrap">
 <section id="residents">
 <section class="section flow-first"><div class="card flowcard" id="flowCard"><div class="flow-top"><span class="flow-tag" id="flowTag">● SEM TELEMETRIA</span></div>
@@ -1248,4 +1260,31 @@ function signalRead(){try{const a=JSON.parse(localStorage.getItem(signalKey())||
 function recordSignal(r,s){try{const a=signalRead(),h=Math.floor(Date.now()/3600000);let b=a.find(x=>x[0]===h);if(!b){b=[h,0,0,0];a.push(b);}b[1]+=r;b[2]+=s;b[3]++;localStorage.setItem(signalKey(),JSON.stringify(a));}catch(e){state.signalStorageError=true;}}
 function drawSignal(){const host=$('signalGraphs');if(!host)return;const period=Math.min(30,Number($('statsPeriod').value)||1),now=Date.now(),day=86400000,offset=10800000,start=Math.floor((now-offset)/day)*day+offset-(period-1)*day;const a=signalRead().filter(x=>x[0]*3600000>=start&&x[0]*3600000<=now);const buckets=period===1?24:period,step=period===1?3600000:day;const bins=Array.from({length:buckets},()=>[0,0,0]);for(const x of a){const i=Math.floor((x[0]*3600000-start)/step);if(i>=0&&i<buckets){bins[i][0]+=x[1];bins[i][1]+=x[2];bins[i][2]+=x[3];}}host.replaceChildren();const ns='http://www.w3.org/2000/svg';for(const [idx,title,unit,color,lo,hi] of [[0,'Força do sinal · RSSI','dBm','#1683c5',-150,0],[1,'Sinal sobre ruído · SNR','dB','#22a06b',-20,20]]){const card=document.createElement('div');card.className='statsChartCard';const h=document.createElement('h3');h.textContent=title;card.append(h);const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 340 190');svg.setAttribute('role','img');svg.setAttribute('aria-label',title);svg.style.width='100%';const el=(tag,attrs,txt)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt!==undefined)n.textContent=txt;svg.append(n);return n;};const vals=bins.map(b=>b[2]?b[idx]/b[2]:null),min=Math.min(lo,...vals.filter(v=>v!==null)),max=Math.max(hi,...vals.filter(v=>v!==null));const X=i=>44+i*284/Math.max(1,buckets-1),Y=v=>150-(v-min)/(max-min)*130;for(let j=0;j<=4;j++){const v=min+(max-min)*j/4,y=Y(v);el('line',{x1:44,y1:y,x2:328,y2:y,stroke:'currentColor',opacity:.18});el('text',{x:40,y:y+3,'text-anchor':'end',fill:'currentColor','font-size':10},Math.round(v));}let prev=null;vals.forEach((v,i)=>{if(v===null){prev=null;return;}if(prev!==null)el('line',{x1:X(prev),y1:Y(vals[prev]),x2:X(i),y2:Y(v),stroke:color,'stroke-width':2});const c=el('circle',{cx:X(i),cy:Y(v),r:3,fill:color});const tip=document.createElementNS(ns,'title');tip.textContent=v.toFixed(1)+' '+unit+' · '+bins[i][2]+' pacotes';c.append(tip);prev=i;});for(let i=0;i<buckets;i++){if(i!==0&&i!==buckets-1&&i%Math.ceil(buckets/5)!==0)continue;const label=period===1?String(i).padStart(2,'0')+'h':new Date(start+i*step).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit'});el('text',{x:X(i),y:170,'text-anchor':'middle',fill:'currentColor','font-size':9},label);}if(!vals.some(v=>v!==null))el('text',{x:186,y:85,'text-anchor':'middle',fill:'currentColor','font-size':12},'Aguardando pacotes LoRa');card.append(svg);const note=document.createElement('p');note.textContent='Média '+(period===1?'por hora':'por dia')+' · '+unit+' · '+bins.reduce((n,b)=>n+b[2],0)+' pacotes';card.append(note);host.append(card);} $('signalNote').textContent=state.signalStorageError?'Armazenamento local indisponível.':'Histórico deste navegador (até 30 dias). Somente pacotes novos recebidos; lacunas indicam ausência de amostras.';}
 const signalSection=document.createElement('section');signalSection.innerHTML='<h3 class="statsSectionTitle">Qualidade do sinal LoRa</h3><p class="statsSectionNote">RSSI mede a força do sinal: quanto mais perto de zero, mais forte. SNR indica quanto o sinal se destaca do ruído: quanto maior, melhor.</p><p id="signalNote" class="statsSectionNote"></p><div id="signalGraphs" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px"></div>'; $('statsDayDetails').after(signalSection);$('statsPeriod').addEventListener('change',drawSignal);$('tabStats').addEventListener('click',drawSignal);drawSignal();setInterval(()=>{if($('statsModal').open)drawSignal();},5000);
-</script></body></html>
+</script><dialog id="modalAvisosBomba" aria-labelledby="tituloAvisosBomba">
+  <div class="avisos-bomba-cabecalho">
+    <h2 id="tituloAvisosBomba">Notificações da bomba</h2>
+    <button type="button" id="fecharAvisosBomba" aria-label="Fechar notificações" autofocus>×</button>
+  </div>
+  <div class="avisos-bomba-conteudo">
+    <p id="avisosBombaIndisponiveis" role="status">Não foi possível carregar as configurações de aviso.</p>
+  </div>
+</dialog>
+<script>
+  (() => {
+    const modal = document.getElementById('modalAvisosBomba');
+    const conteudo = modal.querySelector('.avisos-bomba-conteudo');
+    const indisponivel = document.getElementById('avisosBombaIndisponiveis');
+    function moverControleDeAvisos() {
+      const controle = document.getElementById('localNotifyCard');
+      if (controle && controle.parentElement !== conteudo) conteudo.append(controle);
+      indisponivel.hidden = Boolean(controle);
+    }
+    document.addEventListener('DOMContentLoaded', moverControleDeAvisos, { once: true });
+    document.getElementById('tabAvisosBomba').addEventListener('click', () => {
+      moverControleDeAvisos();
+      modal.showModal();
+    });
+    document.getElementById('fecharAvisosBomba').addEventListener('click', () => modal.close());
+  })();
+</script>
+</body></html>
