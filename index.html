@@ -223,62 +223,65 @@ html,body{max-width:100%;overflow-x:clip} .wrap,.grid,.card,.flowcard,.header-me
 <script>
 (() => {
   let promptDeInstalacao;
-  let pareado = false;
-  let mostrouAviso = false;
+  let instalacaoConfirmada = false;
+  const chave = 'bomba_pwa_instalada_v1';
+  const modoApp = matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)');
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const android = /Android/.test(navigator.userAgent);
-  const instalado = () => navigator.standalone ||
-    matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
 
-  function atualizarAviso() {
+  try { instalacaoConfirmada = localStorage.getItem(chave) === 'sim'; } catch {}
+
+  function atualizarBotao() {
+    const botao = document.getElementById('instalarBombaCabecalho');
+    if (!botao) return;
+    botao.hidden = !window.isSecureContext || instalacaoConfirmada ||
+      modoApp.matches || navigator.standalone === true;
+  }
+
+  function iniciarBotao() {
+    const botao = document.getElementById('instalarBombaCabecalho');
     const dialogo = document.getElementById('instalarPainelBomba');
-    if (!dialogo || !pareado || instalado() || document.hidden || !window.isSecureContext) return;
-    const botao = document.getElementById('instalarBombaBtn');
     const ajuda = document.getElementById('instalarBombaAjuda');
-    botao.hidden = !promptDeInstalacao;
-    ajuda.hidden = !!promptDeInstalacao;
-    if (!promptDeInstalacao) {
+    function mostrarAjuda() {
       ajuda.textContent = ios
-        ? 'No Safari, toque em Compartilhar → Adicionar à Tela de Início. Ative Abrir como App da Web, se essa opção aparecer, e toque em Adicionar.'
-        : 'Se o botão de instalação não aparecer, abra o link no Chrome e use o menu ⋮ → Instalar app ou Adicionar à tela inicial.';
+        ? 'No Safari, toque em Compartilhar → Adicionar à Tela de Início. Ative Abrir como App da Web, se aparecer, e toque em Adicionar.'
+        : 'Abra o menu do navegador e procure Instalar app ou Adicionar à tela inicial.';
+      if (!dialogo.open) dialogo.showModal();
     }
-    if (mostrouAviso || (!promptDeInstalacao && !ios && !android)) return;
-    mostrouAviso = true;
-    dialogo.showModal();
-
     botao.onclick = async () => {
       const evento = promptDeInstalacao;
-      if (!evento) return;
+      if (!evento) {
+        mostrarAjuda();
+        return;
+      }
       promptDeInstalacao = null;
-      dialogo.close();
       try {
         await evento.prompt();
       } catch {
-        atualizarAviso();
-        dialogo.showModal();
+        mostrarAjuda();
       }
     };
+    atualizarBotao();
   }
 
   window.addEventListener('beforeinstallprompt', evento => {
-    if (!pareado && !location.hash.startsWith('#emqx=')) return;
     evento.preventDefault();
     promptDeInstalacao = evento;
-    atualizarAviso();
-  });
-  window.addEventListener('bomba-pareamento-importado', () => {
-    pareado = true;
-    if (promptDeInstalacao || ios) atualizarAviso();
-    else setTimeout(atualizarAviso, 1800);
+    instalacaoConfirmada = false;
+    try { localStorage.removeItem(chave); } catch {}
+    atualizarBotao();
   });
   window.addEventListener('appinstalled', () => {
     promptDeInstalacao = null;
-    mostrouAviso = true;
+    instalacaoConfirmada = true;
+    try { localStorage.setItem(chave, 'sim'); } catch {}
     const dialogo = document.getElementById('instalarPainelBomba');
     if (dialogo?.open) dialogo.close();
+    atualizarBotao();
   });
-  document.addEventListener('visibilitychange', atualizarAviso);
+  document.addEventListener('DOMContentLoaded', iniciarBotao, {once:true});
+  modoApp.addEventListener?.('change', atualizarBotao);
+
 })();
 </script>
 <style>
@@ -286,7 +289,7 @@ html,body{max-width:100%;overflow-x:clip} .wrap,.grid,.card,.flowcard,.header-me
 #instalarPainelBomba::backdrop{background:#06121dbb}
 #instalarPainelBomba h2{margin:0 0 8px;font-size:1.18rem}
 #instalarPainelBomba form{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-#instalarPainelBomba [hidden]{display:none}
+#instalarBombaCabecalho[hidden]{display:none!important}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-180.png">
@@ -493,7 +496,7 @@ main.wrap{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="head"><div class="brand"><div class="brand-icon" aria-hidden="true">💧</div><div><strong>Água do Bairro</strong><small>Monitoramento comunitário</small></div></div><div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><span id="accessRoleLabel" style="font-size:12px;color:#9ccfff;margin-right:12px">Visualização</span><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button></nav></div></header>
+<header><div class="wrap"><div class="head"><div class="brand"><div class="brand-icon" aria-hidden="true">💧</div><div><strong>Água do Bairro</strong><small>Monitoramento comunitário</small></div></div><div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><span id="accessRoleLabel" style="font-size:12px;color:#9ccfff;margin-right:12px">Visualização</span><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button><button class="tab" id="instalarBombaCabecalho" type="button" aria-controls="instalarPainelBomba" hidden>Instalar app</button></nav></div></header>
 <main class="wrap">
 <section id="residents">
 <section class="section flow-first"><div class="card flowcard" id="flowCard"><div class="flow-top"><span class="flow-tag" id="flowTag">● SEM TELEMETRIA</span></div>
@@ -844,7 +847,6 @@ function importPairingFromQr(){
     saveMqttSettings();
     window.history.replaceState(null,'',location.pathname+location.search);
     message('Configuração recebida do receptor por QR Code. Conectando ao EMQX...');
-    window.dispatchEvent(new Event('bomba-pareamento-importado'));
     return true;
   }catch(e){message('Não foi possível importar o QR Code: '+e.message);return false;}
 }
@@ -912,11 +914,9 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 </script>
 <dialog id="instalarPainelBomba" aria-labelledby="instalarBombaTitulo">
   <h2 id="instalarBombaTitulo">Instalar app da bomba</h2>
-  <p>Adicione o painel à tela inicial para abrir com um toque.</p>
-  <p id="instalarBombaAjuda" hidden></p>
+  <p id="instalarBombaAjuda"></p>
   <form method="dialog">
-    <button class="btn" type="submit">Agora não</button>
-    <button class="btn primary" type="button" id="instalarBombaBtn" hidden>Instalar app</button>
+    <button class="btn" type="submit">Fechar</button>
   </form>
 </dialog>
 <div id="qrScanOverlay" hidden style="position:fixed;inset:0;z-index:11000;background:#06121def;display:flex;align-items:center;justify-content:center;padding:16px"><section style="background:#10283b;border:1px solid #3d6d84;border-radius:16px;padding:20px;width:min(100%,480px);color:#fff"><h2 style="margin:0 0 8px">Ler QR Code do receptor</h2><p style="font-size:13px;color:#b6cddd">O navegador precisa de permissão de câmera e conexão HTTPS. O QR atualizado abre diretamente o painel HTTPS. É necessária conexão com a internet.</p><video id="qrScanVideo" autoplay playsinline muted style="width:100%;max-height:270px;background:#000;border-radius:10px"></video><p id="qrScanMsg" style="font-size:13px;color:#b6cddd"></p><button type="button" id="qrScanClose" style="padding:11px;margin-top:9px">Fechar</button></section></div>
