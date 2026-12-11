@@ -525,30 +525,46 @@ header .nav .tab{min-height:32px;padding:4px 9px}
 }
 </style>
 <style>
-header { background:#12394d; }
-header .head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,auto) auto; align-items:center; }
-header .brand { grid-column:1; grid-row:1; }
-header .topright { grid-column:2; grid-row:1; }
-header .bomba-cabecalho-acoes { grid-column:3; grid-row:1; display:flex; align-items:center; gap:5px; }
-header .bomba-cabecalho-acoes button {
+.bomba-topo { background:#12394d; }
+.bomba-topo > .wrap { display:grid; gap:5px; padding-top:8px; padding-bottom:5px; }
+.bomba-topo-principal { display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
+.bomba-topo .brand { width:auto; min-width:0; gap:7px; }
+.bomba-topo .brand-icon { flex:none; width:34px; height:34px; }
+.bomba-topo .marca-texto { min-width:0; overflow-wrap:anywhere; }
+.bomba-topo .brand strong { font-size:16px; line-height:1.12; }
+.bomba-topo .brand small { font-size:10px; line-height:1.25; }
+.bomba-topo .bomba-cabecalho-acoes { display:flex; flex:none; align-items:center; gap:4px; }
+.bomba-topo .bomba-cabecalho-acoes button {
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
   min-height:36px;padding:4px 9px;color:#fff;background:#ffffff16;
   border:1px solid #ffffff36;border-radius:9px;font:inherit;font-size:.76rem;
   font-weight:650;cursor:pointer;white-space:nowrap;
 }
-header .bomba-cabecalho-acoes button:hover { background:#ffffff2b; }
-header .bomba-cabecalho-acoes button[hidden] { display:none!important; }
-header .head-action-icon { font-size:1.08rem;line-height:1; }
-@media(max-width:1050px) {
-  header .head { grid-template-columns:minmax(0,1fr) auto; }
-  header .bomba-cabecalho-acoes { grid-column:2; }
-  header .topright { grid-column:1/-1;grid-row:2; }
-}
-@media(max-width:600px) {
-  header .bomba-cabecalho-acoes { gap:4px; }
-  header .bomba-cabecalho-acoes button { width:38px;min-height:38px;padding:0; }
-  header .head-action-text { display:none; }
-  header .marca-texto { overflow-wrap:anywhere; }
+.bomba-topo .bomba-cabecalho-acoes button:hover { background:#ffffff2b; }
+.bomba-topo .bomba-cabecalho-acoes button[hidden] { display:none!important; }
+.bomba-topo .head-action-icon { font-size:1.08rem;line-height:1; }
+.bomba-topo-indicadores { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:4px;align-items:stretch; }
+.bomba-topo .header-metric { min-width:0;width:auto;min-height:30px;padding:3px 7px;border-radius:8px;background:#ffffff10; }
+.bomba-topo .metric-icon { display:none; }
+.bomba-topo .metric-content { display:flex;flex-flow:row wrap;align-items:baseline;gap:2px 6px;min-width:0; }
+.bomba-topo .metric-label { font-size:9px;line-height:1.12;white-space:normal; }
+.bomba-topo .metric-value { font-size:10px;line-height:1.2;min-width:0;overflow-wrap:anywhere; }
+.bomba-topo-meta { display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;padding:2px 6px;min-width:0;color:#c6dde6; }
+.bomba-topo .date-metric { min-height:0;padding:0;border:0;background:none; }
+.bomba-topo .date-metric .metric-label { display:none; }
+.bomba-topo .source-compact { min-height:0;margin:0;padding:0;font-size:10px; }
+.bomba-topo #accessRoleLabel { margin:0!important;color:#c6dde6;font-size:10px!important;white-space:nowrap; }
+.bomba-topo .nav { display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;margin:0;padding:0; }
+.bomba-topo .nav .tab { min-height:32px;padding:4px 8px;white-space:normal; }
+@media(max-width:700px) {
+  .bomba-topo > .wrap { gap:4px;padding-top:6px;padding-bottom:4px; }
+  .bomba-topo .brand-icon { width:31px;height:31px; }
+  .bomba-topo .bomba-cabecalho-acoes button { width:38px;min-height:38px;padding:0; }
+  .bomba-topo .head-action-text { display:none; }
+  .bomba-topo-indicadores { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bomba-topo-meta { grid-column:1/-1; }
+  .bomba-topo #accessRoleLabel { margin-left:auto!important; }
+  .bomba-topo .nav .tab { flex:1 1 auto;font-size:11px; }
 }
 </style>
 </head>
@@ -567,12 +583,19 @@ header .head-action-icon { font-size:1.08rem;line-height:1; }
 })();
 </script>
 
-<header><div class="wrap"><div class="head"><div class="brand"><div class="brand-icon" aria-hidden="true"><img src="./nexora-bomba-v2-192.png" width="192" height="192" alt=""></div><div class="marca-texto"><strong>Nexora Telemetry</strong><small>Monitoramento da bomba</small></div><span id="accessRoleLabel">Visualização</span></div>
-<div class="bomba-cabecalho-acoes">
+<header class="bomba-topo">
+  <div class="wrap">
+    <div class="bomba-topo-principal"><div class="brand"><div class="brand-icon" aria-hidden="true"><img src="./nexora-bomba-v2-192.png" width="192" height="192" alt=""></div><div class="marca-texto"><strong>Nexora Telemetry</strong><small>Monitoramento da bomba</small></div></div><div class="bomba-cabecalho-acoes">
   <button type="button" id="shareQrBtn" aria-label="Compartilhar" title="Compartilhar" aria-haspopup="dialog" aria-controls="shareQrOverlay" hidden><span class="head-action-icon" aria-hidden="true">↗</span><span class="head-action-text">Compartilhar</span></button>
   <button type="button" id="instalarBombaCabecalho" aria-label="Instalar app" title="Instalar app" aria-controls="instalarPainelBomba" hidden><span class="head-action-icon" aria-hidden="true">↓</span><span class="head-action-text">Instalar app</span></button>
-</div>
-<div class="topright"><div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span></div></div><nav class="nav" aria-label="Seções do painel"><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button></nav></div></header>
+</div></div>
+    <div class="bomba-topo-indicadores" aria-label="Indicadores do painel">
+      <div class="header-metric lora-metric" id="loraHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">📡</span><div class="metric-content"><span class="metric-label">SINAL LoRa</span><span class="metric-value"><span id="loraHeaderText">SIMULADO</span><span class="signal-bars" id="loraBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="header-metric emqx-metric" id="emqxHeader" role="status" aria-live="polite"><span class="metric-icon" aria-hidden="true">☁️</span><div class="metric-content"><span class="metric-label">CONEXÃO EMQX</span><span class="metric-value"><span class="emqx-indicator" id="emqxIndicator" aria-hidden="true"></span><span id="emqxHeaderText">DESCONECTADO</span></span></div></div>
+      <div class="bomba-topo-meta"><div class="header-metric date-metric"><span class="metric-icon" aria-hidden="true">◷</span><div class="metric-content"><span class="metric-label">DATA E HORA</span><span class="metric-value"><time id="headerDate">--/--/----</time><time id="headerTime">--:--:--</time></span></div></div><span class="source-compact" title="Origem dos dados"><i class="dot" id="sourceDot"></i><span id="sourceLabel">Simulação</span></span><span class="hidden" id="clock"></span><span id="accessRoleLabel">Visualização</span></div>
+    </div>
+    <nav class="nav" aria-label="Seções do painel"><button class="tab" id="tabResidents" aria-selected="true" aria-controls="residents">Moradores</button><button class="tab" id="tabStats" type="button" aria-haspopup="dialog" aria-controls="statsModal" aria-expanded="false">Estatísticas</button><button class="tab" id="tabTechnical" aria-selected="false" aria-controls="technical">Painel técnico</button></nav>
+  </div>
+</header>
 <main class="wrap">
 <section id="residents">
 <section class="section flow-first"><div class="card flowcard" id="flowCard"><div class="flow-top"><span class="flow-tag" id="flowTag">● SEM TELEMETRIA</span></div>
